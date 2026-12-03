@@ -19,7 +19,7 @@ import { mountBusinessMeetings, unmountBusinessMeetings } from "./business-meeti
 import { mountHelpBoard, unmountHelpBoard } from "./help-board.js?v=130";
 import { mountCareBoard, unmountCareBoard } from "./care-board.js";
 import { mountServe, unmountServe } from "./serve.js?v=134";
-import { mountHomeUpdates, unmountHomeUpdates } from "./home-updates.js";
+import { unmountHomeUpdates } from "./home-updates.js";
 import { mountNotifications, unmountNotifications } from "./notifications.js?v=131";
 import { mountVideos, unmountVideos } from "./videos.js?v=111";
 import { mountDailyVerse, unmountDailyVerse } from "./verse-of-day.js";
@@ -172,35 +172,13 @@ function home() {
  return `<div class="church-home"><section class="card home-hero">
    <div class="home-hero-copy"><span class="eyebrow">Providence Missionary Baptist Church</span><h1>${greeting}</h1>
    <p>${user?"Your church family, gathered in one place.":"Worship. Pray. Connect. Serve."}</p>
-   <div class="home-hero-actions">${user?'<a class="button" href="#account">My Providence</a>':'<a class="button" href="#account">Sign in</a>'}<a class="button outline" href="#visitor">Plan a visit</a></div></div>
+   <div class="home-hero-actions">${user?'<a class="button" href="#account">My Providence</a>':'<a class="button" href="#account">Sign in</a>'}</div></div>
    <div class="home-hero-art" aria-hidden="true"><img src="assets/dove-source.jpg" alt=""></div>
  </section>
  ${isApproved()?'<div id="home-responsibilities"></div>':""}
- <section class="home-section home-focus-card" aria-label="This week at Providence"><div><span class="eyebrow">This week at Providence</span><h2>Make room for what matters.</h2><p>See the full month, read this week’s bulletin, or take a quiet moment with the daily verse.</p></div><div class="home-focus-links"><a href="#calendar">Open calendar <span aria-hidden="true">›</span></a><a href="#bulletin">Read bulletin <span aria-hidden="true">›</span></a></div></section>
  <section class="home-section home-personal-strip"><div class="personal-avatar" aria-hidden="true">${escapeHTML(memberInitials())}</div><div><span class="eyebrow">Your Providence</span><strong>${user?"Keep growing with your church family":"Join your church family"}</strong><small>${user?"View your profile, service, prayers and groups.":"Create a member account to unlock personal features."}</small></div><a href="#account" aria-label="Open My Providence">›</a></section>
  <section class="home-section home-sermon-section" aria-label="Latest sermon"><div class="home-section-heading"><div><span class="eyebrow">Watch &amp; listen</span><h2>Latest sermon</h2></div><a href="https://www.youtube.com/@providencembc4487/videos" target="_blank" rel="noopener noreferrer">All sermons ↗</a></div><div id="home-video-list"><p class="muted">Loading the latest sermon…</p></div></section>
  <section id="daily-verse" class="daily-verse card" aria-label="Verse of the Day"></section>
- <div id="updates-notice" class="notice" hidden></div>
- <section class="home-section card home-updates" aria-label="Church events">
-   <div class="home-heading"><div><span class="eyebrow">Plan ahead</span><h2>Upcoming events</h2></div><a class="home-section-link" href="#calendar">See calendar ›</a>
-     ${isAdmin()?`<details class="home-create" data-panel="create-event">
-      <summary>+ Add</summary>
-      <form class="stack update-editor" data-update-form="event">
-       <label>Event title<input class="field" name="title" minlength="2" maxlength="100" required></label>
-       <label>Details (optional)<textarea class="field" name="description" maxlength="1200" rows="3"></textarea></label>
-       <label>Date<input class="field" name="date" type="date" required></label>
-       <label>Start time (Central)<select class="field" name="time"></select></label>
-       <label>Duration<select class="field" name="duration"></select></label>
-       <label>Location (optional)<input class="field" name="location" maxlength="160"></label>
-       <label class="checkbox-line"><input type="checkbox" name="registrationEnabled"> Allow members to RSVP</label>
-       <p class="section-note">Times are in 30-minute steps. Event disappears when it ends.</p>
-       <button class="button" type="submit">Publish event</button>
-      </form>
-     </details>`:""}
-   </div>
-   <div id="home-events"><p class="muted">Loading events…</p></div>
-   <div id="home-event-history"></div>
- </section>
  ${facebookUpdates()}
  </div>`;
 }
@@ -383,7 +361,7 @@ function render(){
  if(section==="admin-automations"&&isAdmin())mountAutomationHub(screen.querySelector("#automation-page"));
  if(section==="admin"&&isAdmin())mountAutomationHub(screen.querySelector(".compact-management-hub"));
  if(section==="members" && isAdmin()) mountMembers(screen.querySelector("#members-admin"));
- if(section==="home"){stopHomeResponsibilities=mountResponsibilities(screen.querySelector("#home-responsibilities"),user,profile,{compact:true}); mountHomeUpdates(screen,user,profile);mountDailyVerse();mountFacebookPosts();mountVideos(false); }
+ if(section==="home"){stopHomeResponsibilities=mountResponsibilities(screen.querySelector("#home-responsibilities"),user,profile,{compact:true}); mountDailyVerse();mountFacebookPosts();mountVideos(false); }
  if(section==="bulletin") mountBulletin(screen.querySelector("#bulletin-root"),canEditPage("bulletin"),isApproved());
  if(["missions","studies","groups","hymns"].includes(section)) mountResourceHub(screen.querySelector("#resource-root"),section,canEditPage(section),isApproved());
  if(section==="business") mountBusinessMeetings(screen.querySelector("#business-root"),user,profile);
