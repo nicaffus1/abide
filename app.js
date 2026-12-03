@@ -39,16 +39,16 @@ const navTabs = [...document.querySelectorAll("[data-tab]")];
 let user = null, profile = null, accountError = "", authBusy = false;
 let section = "home", authMode = "login", review = null;
 
-const THEME_KEY="providence-sandbox-color-theme";
+const THEME_KEY="providence-sandbox-modern-theme";
 function savedTheme(){
- try{return localStorage.getItem(THEME_KEY)==="light"?"light":"dark";}catch{return "dark";}
+ try{return localStorage.getItem(THEME_KEY)==="dark"?"dark":"light";}catch{return "light";}
 }
 function applyTheme(mode){
  const dark=mode==="dark";
  document.documentElement.classList.toggle("dark-mode",dark);
  document.documentElement.style.colorScheme=dark?"dark":"light";
  const meta=document.querySelector('meta[name="theme-color"]');
- if(meta)meta.setAttribute("content",dark?"#202e24":"#234c38");
+ if(meta)meta.setAttribute("content",dark?"#172337":"#ffffff");
  const toggle=document.getElementById("darkModeToggle");
  if(toggle){toggle.checked=dark;toggle.setAttribute("aria-checked",String(dark));}
 }
