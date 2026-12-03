@@ -48,7 +48,7 @@ function applyTheme(mode){
  document.documentElement.classList.toggle("dark-mode",dark);
  document.documentElement.style.colorScheme=dark?"dark":"light";
  const meta=document.querySelector('meta[name="theme-color"]');
- if(meta)meta.setAttribute("content",dark?"#172337":"#ffffff");
+ if(meta)meta.setAttribute("content",dark?"#172e2b":"#fdfefa");
  const toggle=document.getElementById("darkModeToggle");
  if(toggle){toggle.checked=dark;toggle.setAttribute("aria-checked",String(dark));}
 }
