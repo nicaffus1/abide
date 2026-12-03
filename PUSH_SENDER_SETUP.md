@@ -1,6 +1,14 @@
-# PMBC — Send Phone Alerts Directly From the App (Free Plan)
+# Providence 2 notification sender — not enabled
 
-Status: The PMBC code and Cloudflare Worker are committed to GitHub. **No Worker has been deployed or connected yet.** The admin form will save only to the existing inbox until you complete the steps below.
+This duplicate environment intentionally has no connected Cloudflare Worker,
+Firebase service-account credential, or automated notification sender.
+
+Do not deploy `cloudflare/`, create service-account secrets, enable scheduled
+notifications, or replace `PUSH_SENDER_URL` until Providence 2 has its own
+separate review and explicit approval. The original PMBC repository, Firebase
+project, database, and Worker are out of scope.
+
+<!-- Historical PMBC sender setup intentionally omitted for the isolated duplicate.
 
 ## A. Deploy a free Cloudflare Worker using GitHub (phone-friendly)
 
@@ -53,3 +61,4 @@ The PMBC admin form stores the in-app inbox notice first, then calls the authent
 - The Cloudflare code needs live deployment and phone testing. The assistant cannot confirm operation in your account until the Worker is created and the secret configured.
 - Push notifications may show on a phone lock screen. Don't send sensitive prayer details or private personal information in broad notifications.
 - If you receive a permission/index/service-account error from the sender, review Cloudflare Worker logs without sharing any private keys. Make sure Firestore and FCM APIs are enabled and the service account has sufficient permissions.
+-->

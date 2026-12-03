@@ -1,9 +1,16 @@
-# PMBC Manual Push Notifications — Free Spark Plan
+# Providence 2 notifications — intentionally disabled
 
-PMBC uses **Firebase Cloud Messaging (FCM)** to receive push notifications. You do **not** need to enable billing or deploy Cloud Functions to send a manual push from the Firebase Console.
+Providence 2 is isolated from the original PMBC notification environment.
+Push registration, Firebase Cloud Messaging campaigns, Cloud Functions, and
+Cloudflare Worker delivery are not enabled as part of this setup.
 
-## First: enable phone alerts
+Do not follow the notification deployment instructions below from the original
+PMBC environment or connect this app to the original PMBC Firebase project.
+The placeholder in `push-sender-config.js` must remain unchanged until the new
+environment has been separately reviewed and approved.
 
+<!-- Historical setup notes intentionally omitted for the isolated duplicate. -->
+<!--
 1. Open [PMBC Notifications](https://nicaffus1.github.io/pmbc/#notifications).
 2. On iPhone, install the website using Safari > Share > Add to Home Screen, then launch PMBC from the Home Screen icon.
 3. Sign in to an **approved** PMBC member account.
@@ -47,3 +54,4 @@ This free manual flow **does not automatically publish the same message to PMBC'
 - Avoid sending private prayer information in notification titles or bodies, since notifications can appear on lock screens.
 
 The app code is committed, but live delivery can only be verified by sending a Firebase Console test message to an opted-in phone.
+-->

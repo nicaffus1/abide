@@ -1,6 +1,11 @@
-# PMBC — Church Community App
+# Providence 2 — Church Community App
 
-Mobile-first Progressive Web App, hosted on GitHub Pages at https://nicaffus1.github.io/pmbc/ and backed by Firebase project `pmbc-d6d17`.
+Mobile-first Progressive Web App, hosted on GitHub Pages at https://nicaffus1.github.io/abide/ and backed by the isolated Firebase project `providence-2-abide-2026`.
+
+This repository is the Providence 2 duplicate environment. Do not point it at,
+deploy from it to, or edit the original PMBC Firebase project, database, or
+Cloudflare Worker. Automated notifications remain disabled until the new
+environment has been separately reviewed and approved.
 
 ## Implemented
 - Member registration, email/password sign-in and password reset
@@ -17,7 +22,7 @@ Mobile-first Progressive Web App, hosted on GitHub Pages at https://nicaffus1.gi
 ## IMPORTANT: Publish the updated prayer security rules before using Prayer Wall
 The `firestore.rules` file in this repository is a **source copy**. Committing it does not update Firebase permissions.
 
-1. Open Firebase Console → project `pmbc-d6d17` → Firestore Database → **Rules**.
+1. Open Firebase Console → project `providence-2-abide-2026` → Firestore Database → **Rules**.
 2. Copy the **entire** current file `firestore.rules` from this repo, replace the rules in Firebase, then select **Publish**.
 3. Test with *non-sensitive dummy content* and two different accounts:
    - Pending account cannot read or write prayers.
