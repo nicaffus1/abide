@@ -18,6 +18,9 @@ environment has been separately reviewed and approved.
   - Members can tap “I Prayed” and undo their own acknowledgement; other members cannot read the identities of those who prayed.
   - Firestore listeners keep requests synchronized between signed-in devices.
 - No invented prayer requests, volunteers or announcements.
+- Church events are stored in Firestore and can be published by administrators.
+- Approved members can RSVP to events and cancel their own RSVP; RSVP records stay private to the member.
+- RSVP is intentionally database-only in this isolated phase; it does not send automated notifications.
 
 ## IMPORTANT: Publish the updated prayer security rules before using Prayer Wall
 The `firestore.rules` file in this repository is a **source copy**. Committing it does not update Firebase permissions.
@@ -42,9 +45,9 @@ Firestore security enforces membership and prayer audience; hiding an item in th
 - Administrators can now add volunteer positions under ministries; approved members can join and leave a position (ongoing interest, not a dated shift). Signups are stored at `ministries/{ministryId}/positions/{positionId}/signups/{memberUid}`. Ordinary members can only read or write their own signup; admins can review the signup documents in Firebase.\n- Publish the latest `firestore.rules` before using the new position and signup controls. Recheck that existing prayer and membership features remain available.\n- Scheduled shifts are now available beneath each position: admins create same-day Central Time shifts; approved members can sign up or cancel with Firebase-stored records. No capacity limit, approval flow, reminder, or leader delegation yet. Publish updated rules before testing.\n- The next phases will add shift capacity, approval options, ministry-scoped leaders, volunteer rosters, and notifications.
 
 ## Known limitations / next work
-- Events, announcements, giving link, and full scheduling administration still need to be built; ministries, positions, and dated shift sign-ups are implemented.
+- Announcements, giving link, and full scheduling administration still need to be built; ministries, positions, dated shift sign-ups, and event RSVP are implemented.
 - Google Sign-In isn't yet wired into the UI (email/password is supported).
-- Public announcements and events are currently empty-state placeholders.
+- Public announcements are currently an empty-state placeholder; administrators can publish member events with optional RSVP.
 - Scheduled reminders require a secure server-side scheduler and notification permission.
 - Author names appear on submitted prayer requests. No anonymous-submission option yet.
 - Deletion is blocked to avoid accidental permanent removal; records can be marked answered.

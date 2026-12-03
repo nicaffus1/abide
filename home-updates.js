@@ -2,6 +2,7 @@
 import { db } from "./firebase.js";
 import { collection,doc,addDoc,updateDoc,onSnapshot,serverTimestamp,query,where }
  from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {mountEventRegistrations,syncEventRegistrations,unmountEventRegistrations} from "./event-registrations.js";
 
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let root=null,admin=false,uid="",generation=0,subscriptions=[],timer=null;
@@ -75,6 +76,7 @@ function form(kind,item=null,id=""){
  (event?'<label>Start time (Central)<select class="field" name="time">'+timeOptions(time)+'</select></label>'+
  '<label>Duration<select class="field" name="duration">'+minutesOptions(duration)+'</select></label>'+
  '<label>Location (optional)<input class="field" name="location" maxlength="160" value="'+esc(item?.location||"")+'"></label>'+
+ '<label class="checkbox-line"><input type="checkbox" name="registrationEnabled" '+(item?.registrationEnabled===true?"checked":"")+'> Allow members to RSVP</label>'+
  '<p class="section-note">Start times are in 30-minute steps. The event disappears after it ends.</p>':
  '<p class="section-note">This announcement disappears after the selected date (Central Time).</p>');
  return '<form class="stack update-editor" data-update-form="'+kind+'" data-record-id="'+esc(id)+'">'+
@@ -92,6 +94,7 @@ function row(kind,id,item){
   '<strong class="itemtitle">'+esc(item.title)+'</strong>'+
   (item.description?'<p>'+esc(item.description)+'</p>':"")+
   (event&&item.location?'<p class="section-note">Location: '+esc(item.location)+'</p>':"")+
+  (event&&item.registrationEnabled===true&&item.active===true&&current(item,"event",chicagoNow())&&uid?'<div class="event-actions"><button type="button" class="button outline event-rsvp" data-rsvp-event="'+esc(id)+'" aria-pressed="false">RSVP</button><span class="section-note">Let the church know you’re coming.</span></div>':"")+
   (admin?'<details class="home-manage" data-panel="'+kind+':'+esc(id)+'"><summary>Manage</summary>'+
    form(kind,item,id)+
    (item.active?'<button type="button" class="button outline home-remove" data-update-remove="'+kind+'" data-id="'+esc(id)+'">Remove '+(event?"event":"announcement")+'</button>':
@@ -125,6 +128,7 @@ function draw(){
    '<details class="home-history" data-panel="history-'+kind+'"><summary>Past and removed '+kind+'s ('+past.length+')</summary>'+
    past.map(([id,v])=>row(kind,id,v)).join("")+'</details>':"";
  }
+ syncEventRegistrations();
  for(const pane of root.querySelectorAll("details[data-panel]")){
   const key=pane.dataset.panel;
   pane.open=opened.has(key);
@@ -154,7 +158,8 @@ function formData(form,kind){
  const startsAt=date+"T"+time,endsAt=endTime(startsAt,duration);
  const location=String(form.elements.namedItem("location").value).trim();
  if(location.length>160)throw Error("Location is too long.");
- return {title,description,location,startsAt,endsAt,timeZone:"America/Chicago"};
+ const registrationEnabled=!!form.elements.namedItem("registrationEnabled")?.checked;
+ return {title,description,location,startsAt,endsAt,timeZone:"America/Chicago",registrationEnabled};
 }
 async function save(event){
  event.preventDefault();if(!admin||!uid)return;
@@ -206,6 +211,7 @@ export function unmountHomeUpdates(){
  for(const stop of subscriptions){try{stop();}catch{}}
  if(timer!==null){clearInterval(timer);timer=null;}
  subscriptions=[];root=null;admin=false;uid="";announcements=new Map();events=new Map();
+ unmountEventRegistrations();
  loaded=new Set();errorMessages=new Map();writing=new Set();
 }
 export function mountHomeUpdates(container,user,profile){
@@ -215,6 +221,7 @@ export function mountHomeUpdates(container,user,profile){
  if(!root)return;
  root.addEventListener("submit",save);
  root.addEventListener("click",handleClick);
+ mountEventRegistrations(root,user,profile);
  const eventForm=root.querySelector('form[data-update-form="event"]:not([data-record-id])');
  if(eventForm){
    eventForm.elements.namedItem("time").innerHTML=timeOptions();

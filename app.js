@@ -179,6 +179,7 @@ function home() {
        <label>Start time (Central)<select class="field" name="time"></select></label>
        <label>Duration<select class="field" name="duration"></select></label>
        <label>Location (optional)<input class="field" name="location" maxlength="160"></label>
+       <label class="checkbox-line"><input type="checkbox" name="registrationEnabled"> Allow members to RSVP</label>
        <p class="section-note">Times are in 30-minute steps. Event disappears when it ends.</p>
        <button class="button" type="submit">Publish event</button>
       </form>

@@ -247,7 +247,7 @@ service cloud.firestore {
           ])
           && data.keys().hasOnly([
             'title','description','location','startsAt','endsAt',
-            'timeZone','active','createdBy','createdAt'
+            'timeZone','active','createdBy','createdAt','registrationEnabled'
           ])
           && data.title is string && data.title.size() >= 2 && data.title.size() <= 100
           && data.description is string && data.description.size() <= 1200
@@ -258,7 +258,8 @@ service cloud.firestore {
           && data.endsAt.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}$')
           && data.endsAt > data.startsAt
           && data.timeZone == 'America/Chicago'
-          && data.active is bool;
+          && data.active is bool
+          && (!('registrationEnabled' in data) || data.registrationEnabled is bool);
       }
       allow get, list: if resource.data.active == true || canEditPage('calendar');
       allow create: if canEditPage('calendar') && validEvent(request.resource.data)
@@ -267,8 +268,46 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
       allow update: if canEditPage('calendar') && validEvent(request.resource.data)
         && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['title','description','location','startsAt','endsAt','active']);
+          .hasOnly(['title','description','location','startsAt','endsAt','active','registrationEnabled']);
       allow delete: if false;
+
+      // Member RSVP records are private to the member who created them.
+      // They are intentionally client-managed and do not send notifications.
+      match /registrations/{memberId} {
+        function eventOpenForRegistration() {
+          return exists(/databases/$(database)/documents/events/$(eventId))
+            && get(/databases/$(database)/documents/events/$(eventId)).data.active == true
+            && get(/databases/$(database)/documents/events/$(eventId)).data.get('registrationEnabled', false) == true;
+        }
+        function validRegistration(data) {
+          return data.keys().hasOnly(['displayName','attending','createdAt','updatedAt'])
+            && data.keys().hasAll(['displayName','attending','createdAt','updatedAt'])
+            && data.displayName is string
+            && data.displayName.size() >= 2
+            && data.displayName.size() <= 80
+            && data.attending is bool;
+        }
+        allow get: if approvedMember() && request.auth.uid == memberId
+          && eventOpenForRegistration();
+        allow list: if isAdmin() && eventOpenForRegistration();
+        allow create: if approvedMember()
+          && request.auth.uid == memberId
+          && eventOpenForRegistration()
+          && validRegistration(request.resource.data)
+          && request.resource.data.displayName == get(userPath(request.auth.uid)).data.displayName
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time;
+        allow update: if approvedMember()
+          && request.auth.uid == memberId
+          && eventOpenForRegistration()
+          && validRegistration(request.resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['attending','updatedAt'])
+          && request.resource.data.displayName == resource.data.displayName
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time;
+        allow delete: if approvedMember() && request.auth.uid == memberId
+          && exists(/databases/$(database)/documents/events/$(eventId));
+      }
     }
 
     match /ministries/{ministryId} {

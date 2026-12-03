@@ -221,6 +221,7 @@
 .home-heading:has(.home-create[open]){flex-wrap:wrap}
 .home-create .update-editor{padding:14px;background:#fafbfc;border:1px solid #e5e8ec;border-radius:12px;margin:7px 0 10px}
 .home-update-entry{margin:9px 0 12px;padding:15px;box-shadow:none}
+.event-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:9px}.event-actions .button{margin:0}.checkbox-line{display:flex;align-items:center;gap:8px}.checkbox-line input{width:18px;height:18px;accent-color:#2c6459}
 .home-update-entry .itemtitle{display:block;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
 .home-update-entry>p{font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin:9px 0 0}
 .update-meta{font-size:12px;font-weight:650;color:#6c817c;margin-bottom:7px}
