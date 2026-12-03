@@ -1,7 +1,7 @@
 import {mountCalendarAdmin} from "./calendar-admin.js";
 import {managed} from "./ministry-permissions.js";
 import {hubMarkup,categoryMarkup,mountUnifiedAdmin} from "./unified-admin.js?v=133";
-import {mountChurchCalendar,mountResponsibilities} from "./church-schedule.js?v=134";
+import {mountChurchCalendar,mountResponsibilities} from "./church-schedule.js?v=135";
 import {dashboardMarkup,personalDetailMarkup,mountPersonalDetails} from "./my-providence.js?v=135";
 import {welcomeMarkup,mountWelcome} from "./member-welcome.js";
 import {mountDirectory,unmountDirectory} from "./member-directory.js";
@@ -176,12 +176,7 @@ function home() {
    <div class="home-hero-art" aria-hidden="true"><img src="assets/dove-source.jpg" alt=""></div>
  </section>
  ${isApproved()?'<div id="home-responsibilities"></div>':""}
- <section class="home-section home-action-grid" aria-label="Quick actions">
-  <a class="home-action-card" href="#calendar"><span class="home-action-icon">▦</span><strong>Calendar</strong><small>See what’s happening</small></a>
-  <a class="home-action-card" href="#prayer"><span class="home-action-icon">♡</span><strong>Prayer</strong><small>Pray with our church</small></a>
-  <a class="home-action-card" href="#serve"><span class="home-action-icon">✦</span><strong>Serve</strong><small>Find your place</small></a>
-  <a class="home-action-card" href="https://giv.li/amnptg" target="_blank" rel="noopener noreferrer"><span class="home-action-icon">＋</span><strong>Give</strong><small>Support the ministry</small></a>
- </section>
+ <section class="home-section home-focus-card" aria-label="This week at Providence"><div><span class="eyebrow">This week at Providence</span><h2>Make room for what matters.</h2><p>See the full month, read this week’s bulletin, or take a quiet moment with the daily verse.</p></div><div class="home-focus-links"><a href="#calendar">Open calendar <span aria-hidden="true">›</span></a><a href="#bulletin">Read bulletin <span aria-hidden="true">›</span></a></div></section>
  <section class="home-section home-personal-strip"><div class="personal-avatar" aria-hidden="true">${escapeHTML(memberInitials())}</div><div><span class="eyebrow">Your Providence</span><strong>${user?"Keep growing with your church family":"Join your church family"}</strong><small>${user?"View your profile, service, prayers and groups.":"Create a member account to unlock personal features."}</small></div><a href="#account" aria-label="Open My Providence">›</a></section>
  <section class="home-section home-sermon-section" aria-label="Latest sermon"><div class="home-section-heading"><div><span class="eyebrow">Watch &amp; listen</span><h2>Latest sermon</h2></div><a href="https://www.youtube.com/@providencembc4487/videos" target="_blank" rel="noopener noreferrer">All sermons ↗</a></div><div id="home-video-list"><p class="muted">Loading the latest sermon…</p></div></section>
  <section id="daily-verse" class="daily-verse card" aria-label="Verse of the Day"></section>

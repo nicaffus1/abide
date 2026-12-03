@@ -21,6 +21,8 @@ environment has been separately reviewed and approved.
 - Church events are stored in Firestore and can be published by administrators.
 - Approved members can RSVP to events and cancel their own RSVP; RSVP records stay private to the member.
 - RSVP is intentionally database-only in this isolated phase; it does not send automated notifications.
+- Providence 2’s main navigation now centers Home, Prayer, Serve, Calendar, Connect, and More. Sermons are presented as one latest-sermon card on Home with a direct YouTube archive link.
+- The Calendar is a month-at-a-glance grid with event markers, a Today control, selectable dates, and a day-detail panel.
 
 ## IMPORTANT: Publish the updated prayer security rules before using Prayer Wall
 The `firestore.rules` file in this repository is a **source copy**. Committing it does not update Firebase permissions.
