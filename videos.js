@@ -33,8 +33,8 @@ function show(section,all,admin=false,identity=active){
   return;
  }
  if(!all){
-  target.innerHTML='<div class="video-grid">'+cards(items.slice(0,3))+'</div>'+
-   '<a class="video-more-link" href="#videos">Browse sermons →</a>';
+  target.innerHTML='<div class="video-grid latest-sermon-grid">'+cards(items.slice(0,1))+'</div>'+
+   '<a class="video-more-link" href="'+CHANNEL+'/videos" target="_blank" rel="noopener noreferrer">See all sermons on YouTube ↗</a>';
   return;
  }
  target.innerHTML='<section class="sermon-featured" aria-label="Latest sermon"><h2>Latest Sermon</h2><div class="video-grid">'+cards(items.slice(0,1))+'</div></section>'+
