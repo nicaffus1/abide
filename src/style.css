@@ -21,3 +21,5 @@ section,.manuscript-paper,.explore-grid button,nav{background-image:repeating-li
 .manuscript-paper{box-shadow:inset 4px 0 12px #836a401c,0 3px 9px #40341a10}
 
 .library-picker label{gap:12px}.library-picker select,.library-picker input{min-height:44px;max-width:70%;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}.reference-results{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.library-picker>small{display:block;padding:8px 0}
+
+.build-label{display:block;font-size:.69rem;letter-spacing:.05em;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}

@@ -100,3 +100,5 @@ test('legacy manuscript and selected passage survive library expansion',async({p
  await expect(page.getByLabel('Scripture passage')).toHaveValue('Psalm 1:2');
  await expect(page.getByLabel('Type the verse')).toHaveValue('But his delight');
 });
+
+test('home displays running build identifier',async({page})=>{await page.goto('/');await expect(page.getByLabel('Application build')).toHaveText(/^Build [0-9a-f]{7}$/);});
