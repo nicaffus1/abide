@@ -1,0 +1,8 @@
+// Ignore only case, punctuation and whitespace in assisted mode; never silently
+// replace, add or remove a Scripture word. Preserve canonical text on completion.
+export function words(text:string){return text.toLowerCase().match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu)?.map(w=>w.replace(/’/g,"'"))??[];}
+export function matchesCopy(input:string,canonical:string,precise:boolean){if(precise)return input===canonical;const a=words(input),b=words(canonical);return b.length>0&&a.length===b.length&&a.every((w,i)=>w===b[i]);}
+export function copyCursor(input:string,canonical:string,precise:boolean){if(precise)return Math.min(input.length,canonical.length);const a=words(input),b=Array.from(canonical.matchAll(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu));let i=0;while(i<a.length&&i<b.length&&a[i]===b[i][0].toLowerCase().replace(/’/g,"'"))i++;return i<b.length?b[i].index??0:canonical.length;}
+export function correctCompletedWord(input:string,canonical:string){if(!/\s$/.test(input))return input;const tokens=Array.from(input.matchAll(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu)),target=words(canonical);const i=tokens.length-1;if(i<0||i>=target.length||!tokens.slice(0,i).every((t,j)=>t[0].toLowerCase().replace(/’/g,"'")===target[j]))return input;const token=tokens[i],a=token[0].toLowerCase(),b=target[i];if(a===b||a.length<4||b.length<4)return input;
+// One adjacent transposition only. Word substitutions remain user-controlled.
+if(a.length!==b.length)return input;const diffs=Array.from(a).map((ch,k)=>ch===b[k]?-1:k).filter(k=>k>=0);if(diffs.length!==2||diffs[1]!==diffs[0]+1||a[diffs[0]]!==b[diffs[1]]||a[diffs[1]]!==b[diffs[0]])return input;return input.slice(0,token.index)+b+input.slice((token.index??0)+token[0].length);}
