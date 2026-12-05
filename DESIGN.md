@@ -31,3 +31,9 @@ Refine Home, then Scripture activity pages and Garden details. Preserve direct a
 - Currently learning card showing passage reference, Scripture and learning stages: repetition, missing words, first-letter hints, full recall and mastered; provide resume action.
 - Provide mastered-verse count and Add Scripture action. Previously mastered passages return for scheduled review.
 - Retain shared subdued garden and Option B navigation. Counts and sample passages are illustrative; review scheduling and mastery criteria remain implementation decisions.
+
+## Approved meditation layout
+- Meditate header with private journal and preferences access; prominent readable KJV passage card and passage selector.
+- Three selectable experiences: Be still (quiet reflection without mandatory timer), Reflect (foundational and curated passage-specific questions), Journal (optional private thoughts, prayers and observations).
+- Provide a completion action without requiring written answers, scores or timed participation. Preserve Scripture as the focus.
+- Retain subdued shared garden background and Option B navigation; journal persistence and privacy controls must be implemented and tested separately.
