@@ -10,3 +10,10 @@ Read README.md and the project documents before changing code.
 - Never commit secrets, expose private user data, or perform destructive database changes without explicit approval and a recovery plan.
 - Prefer reverting targeted changes over rewriting history; investigate dependencies before undoing an older merge.
 - Keep implementation simple and accessible, mobile-first, with real iPhone testing before release.
+
+## Owner communication and approval
+- Default to short, plain-language summaries: what changed, actual test status, material risks or blockers, and recommended next action.
+- Present one meaningful decision at a time, with simple approve/discuss/view-details options when supported. Keep technical detail available on request.
+- Use at most one preview link for routine visual review; give a direct, short test instruction. Do not require reading code or navigating multiple links for routine approval.
+- Handle routine technical decisions autonomously within approved scope. Group related decisions when that reduces fatigue without hiding material risks.
+- Never treat fatigue, silence, or a request to skip review as approval. If testing is incomplete or risk is significant, say so plainly and recommend the safer next step. Do not sacrifice safeguards to accelerate deployment.
