@@ -25,4 +25,19 @@ jobs:
           npm run build
           npx playwright install --with-deps chromium
           npm run test:e2e
-
+      - name: Package tested preview
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feature/application-foundation'
+        run: |
+          node --input-type=module <<'NODE'
+          import { readdir, readFile } from 'node:fs/promises';
+          import { createHash } from 'node:crypto';
+          const files = ['index.html','manifest.webmanifest','icon.svg','sw.js',...(await readdir('dist/assets')).map(x=>'assets/'+x)];
+          for(const file of files){
+            const b=await readFile('dist/'+file);
+            const hash=createHash('sha256').update(b).digest('hex').slice(0,32);
+            const data=b.toString('base64');
+            console.log('ABIDE_ASSET_BEGIN '+JSON.stringify({file,hash,length:data.length}));
+            for(let i=0;i<data.length;i+=2500) console.log('ABIDE_ASSET_DATA '+data.slice(i,i+2500));
+            console.log('ABIDE_ASSET_END');
+          }
+          NODE
