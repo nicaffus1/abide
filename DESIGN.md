@@ -1,2 +1,12 @@
-# Design system
-Not yet approved. Before implementing screens, agree on navigation, visual direction, typography, spacing, colors, accessibility and reusable components. Design mobile-first; support desktop as appropriate.
+# Abide design — Rooted
+
+## Approved direction
+- Peaceful, natural, uncluttered and readable Scripture interface; warm ivory, forest green, sage, blossom pink and muted gold as the initial palette.
+- Garden art: vibrant stylized animated scenery inspired by the owner's reference; cherry-blossom-like tree, river, greenery, seasonal change and diverse fruit. Create original artwork rather than copying the reference.
+- Main navigation (Option B): Home, Type, Garden, Memory, Meditate. Garden is the central tab; settings accessible from Home/header. The Home tree also opens Garden.
+- One continuous living garden shared across pages, showing the same tree, season, fruit and environment. On Garden render it at full color and strength; on all other pages use a subdued background behind readable content. Use shared scene state and a reusable background layer, not separate independent gardens.
+- Use accessible foreground contrast, readable content surfaces, adjustable background visibility and reduced-motion support. Transition smoothly where motion preferences permit. Limit animation workload and support a static fallback.
+- Exact default opacity, typography, final artwork, animation implementation and individual page layouts remain open. The prototype is illustrative, not production code.
+
+## Next design step
+Refine Home, then Scripture activity pages and Garden details. Preserve direct access to all activities and the guided daily routine.
