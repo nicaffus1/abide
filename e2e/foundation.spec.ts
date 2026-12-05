@@ -27,6 +27,7 @@ test('manuscript gates all study, preserves verified copies and unfinished draft
  await expect(page.getByRole('heading',{name:'Begin with copying.'})).toBeVisible();
  await page.getByRole('button',{name:'Copy Scripture'}).click();
  await page.getByLabel('Type the verse').fill('But his delight');
+ await page.getByRole('button',{name:'Choose passage'}).click();
  await page.getByLabel('Scripture passage').selectOption('Psalm 1:1');
  await page.getByLabel('Scripture passage').selectOption('Psalm 1:2');
  await expect(page.getByLabel('Type the verse')).toHaveValue('But his delight');
@@ -43,6 +44,7 @@ test('manuscript gates all study, preserves verified copies and unfinished draft
  await expect(page.getByLabel('Scripture passage').locator('option')).toHaveCount(1);
  await expect(page.getByRole('button',{name:'Reflect',exact:true})).toHaveCount(0);
  await page.getByRole('navigation').getByRole('button',{name:'Type'}).click();
+ await page.getByRole('button',{name:'Choose passage'}).click();
  await page.getByLabel('Scripture passage').selectOption('Psalm 1:1');
  await page.getByRole('navigation').getByRole('button',{name:'Memory'}).click();
  await expect(page.getByLabel('Scripture passage')).toHaveValue('Psalm 1:2');
@@ -72,6 +74,7 @@ test('Botanical Parchment light and dark manuscript colors remain readable',asyn
 test('complete Bible reference navigation and offline copying',async({page,context})=>{
  await page.goto('/');
  await page.getByRole('navigation').getByRole('button',{name:'Type'}).click();
+ await page.getByRole('button',{name:'Choose passage'}).click();
  await expect(page.getByLabel('Bible book').locator('option')).toHaveCount(66);
  await page.getByLabel('Search Scripture references').fill('John 3:16');
  await page.getByRole('button',{name:'John 3:16',exact:true}).click();
@@ -80,6 +83,7 @@ test('complete Bible reference navigation and offline copying',async({page,conte
  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
  await context.setOffline(true);
  await page.reload();
+ await page.getByRole('button',{name:'Choose passage'}).click();
  await expect(page.getByLabel('Scripture passage')).toHaveValue('John 3:16');
  await page.getByLabel('Bible book').selectOption('Genesis');
  await expect(page.getByLabel('Scripture passage')).toHaveValue('Genesis 1:1');
@@ -100,3 +104,5 @@ test('legacy manuscript and selected passage survive library expansion',async({p
  await expect(page.getByLabel('Scripture passage')).toHaveValue('Psalm 1:2');
  await expect(page.getByLabel('Type the verse')).toHaveValue('But his delight');
 });
+
+test('passage range remains active as completed verses advance',async({page})=>{await page.goto('/');await page.getByRole('navigation').getByRole('button',{name:'Type'}).click();await page.getByRole('button',{name:'Choose passage'}).click();await page.getByRole('button',{name:'Whole chapter'}).click();await page.getByRole('button',{name:'Start writing'}).click();await expect(page.locator('.writing-source')).toContainText('Psalm 1:1');await expect(page.locator('.writing-source')).toContainText('1/6');await page.getByLabel('Type the verse').fill('Blessed is the man that walketh not in the counsel of the ungodly, nor standeth in the way of sinners, nor sitteth in the seat of the scornful.');await page.getByRole('button',{name:'Complete verse'}).click();await page.getByRole('button',{name:'Write next verse'}).click();await expect(page.locator('.writing-source')).toContainText('Psalm 1:2');await expect(page.locator('.writing-source')).toContainText('2/6');await expect(page.locator('.writing-source')).toContainText('1/6 copied');await expect(page.getByLabel('Type the verse')).toBeVisible();await expect(page.locator('.writing-source')).toBeVisible();});
