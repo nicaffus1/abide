@@ -1,7 +1,7 @@
-import{test,expect}from'@playwright/test';test('navigation, persisted theme, offline reload',async({page,context})=>{await page.goto('/');await expect(page.getByRole('heading',{name:'Rooted in Scripture'})).toBeVisible();await page.getByRole('navigation').getByRole('button',{name:'Type'}).click();await expect(page.getByRole('heading',{name:'Transcribe',exact:true})).toBeVisible();await page.getByRole('button',{name:'Settings'}).click();await expect(page.getByRole('status')).toHaveText('Settings stored on this device');await page.getByLabel('Garden theme').selectOption('Evening Stillness');await expect(page.getByRole('status')).toHaveText('Settings stored on this device');await page.reload();await expect(page.getByLabel('Garden theme')).toHaveValue('Evening Stillness');await page.getByRole('navigation').getByRole('button',{name:'Garden'}).click();await expect(page.getByRole('heading',{name:'Evening Stillness'})).toBeVisible();await page.evaluate(async()=>{await navigator.serviceWorker.ready});await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);await context.setOffline(true);await page.reload();await expect(page.getByRole('heading',{name:'Evening Stillness'})).toBeVisible();await context.setOffline(false)});
+import{test,expect}from'@playwright/test';test('navigation, persisted theme, offline reload',async({page,context})=>{await page.goto('/');await expect(page.getByRole('heading',{name:'Rooted in Scripture'})).toBeVisible();await page.getByRole('navigation').getByRole('button',{name:'Scribe'}).click();await expect(page.getByRole('heading',{name:'Scribe',exact:true})).toBeVisible();await page.getByRole('button',{name:'Settings'}).click();await expect(page.getByRole('status')).toHaveText('Settings stored on this device');await page.getByLabel('Garden theme').selectOption('Evening Stillness');await expect(page.getByRole('status')).toHaveText('Settings stored on this device');await page.reload();await expect(page.getByLabel('Garden theme')).toHaveValue('Evening Stillness');await page.getByRole('navigation').getByRole('button',{name:'Garden'}).click();await expect(page.getByRole('heading',{name:'Evening Stillness'})).toBeVisible();await page.evaluate(async()=>{await navigator.serviceWorker.ready});await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);await context.setOffline(true);await page.reload();await expect(page.getByRole('heading',{name:'Evening Stillness'})).toBeVisible();await context.setOffline(false)});
 test('complete a sample daily journey',async({page})=>{
  await page.goto('/');
- await page.getByRole('navigation').getByRole('button',{name:'Type'}).click();
+ await page.getByRole('navigation').getByRole('button',{name:'Scribe'}).click();
  await page.getByLabel('Type the verse').fill('But his delight is in the law of the Lord; and in his law doth he meditate day and night.');
  await page.getByRole('button',{name:'Complete verse'}).click();
  await expect(page.getByRole('button',{name:'Copied to manuscript'})).toBeVisible();
@@ -31,7 +31,7 @@ test('manuscript gates all study, preserves verified copies and unfinished draft
  await page.getByLabel('Scripture passage').selectOption('Psalm 1:1');
  await page.getByLabel('Scripture passage').selectOption('Psalm 1:2');
  await expect(page.getByLabel('Type the verse')).toHaveValue('But his delight');
- await page.getByRole('button',{name:'precise mode'}).click();
+ await page.getByRole('button',{name:'Assisted mode'}).click();
  await page.getByLabel('Type the verse').fill('Xut his delight is in the law of the Lord; and in his law doth he meditate day and night.');
  await expect(page.getByRole('button',{name:'Complete verse'})).toBeDisabled();
  await page.getByLabel('Type the verse').fill('But his delight is in the law of the Lord; and in his law doth he meditate day and night.');
@@ -43,7 +43,7 @@ test('manuscript gates all study, preserves verified copies and unfinished draft
  await page.getByRole('navigation').getByRole('button',{name:'Meditate'}).click();
  await expect(page.getByLabel('Scripture passage').locator('option')).toHaveCount(1);
  await expect(page.getByRole('button',{name:'Reflect',exact:true})).toHaveCount(0);
- await page.getByRole('navigation').getByRole('button',{name:'Type'}).click();
+ await page.getByRole('navigation').getByRole('button',{name:'Scribe'}).click();
  await page.getByRole('button',{name:'Choose passage'}).click();
  await page.getByLabel('Scripture passage').selectOption('Psalm 1:1');
  await page.getByRole('navigation').getByRole('button',{name:'Memory'}).click();
@@ -57,23 +57,23 @@ test('Botanical Parchment light and dark manuscript colors remain readable',asyn
  await expect(page.getByRole('status')).toHaveText('Settings stored on this device');
  await page.getByLabel('Appearance',{exact:true}).selectOption('light');
  await expect.poll(()=>page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--paper').trim().toLowerCase())).toBe('#e9e2cf');
- await page.getByRole('navigation').getByRole('button',{name:'Type'}).click();
+ await page.getByRole('navigation').getByRole('button',{name:'Scribe'}).click();
  await page.getByLabel('Type the verse').fill('But his delight is in the law of the Lord; and in his law doth he meditate day and night.');
  await page.getByRole('button',{name:'Complete verse'}).click();
  await page.getByRole('navigation').getByRole('button',{name:'Home'}).click();
  await expect(page.locator('.manuscript-paper')).toHaveCSS('background-color','rgb(247, 240, 223)');
- await expect(page.locator('.manuscript-paper .handwritten')).toHaveCSS('color','rgb(57, 63, 47)');
+ await expect(page.locator('.manuscript-paper .handwritten').first()).toHaveCSS('color','rgb(57, 63, 47)');
  await page.getByRole('button',{name:'Settings'}).click();
  await page.getByLabel('Appearance',{exact:true}).selectOption('dark');
  await expect.poll(()=>page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--paper').trim().toLowerCase())).toBe('#18241e');
  await page.getByRole('navigation').getByRole('button',{name:'Home'}).click();
  await expect(page.locator('.manuscript-paper')).toHaveCSS('background-color','rgb(38, 55, 43)');
- await expect(page.locator('.manuscript-paper .handwritten')).toHaveCSS('color','rgb(231, 238, 228)');
+ await expect(page.locator('.manuscript-paper .handwritten').first()).toHaveCSS('color','rgb(231, 238, 228)');
 });
 
 test('complete Bible reference navigation and offline copying',async({page,context})=>{
  await page.goto('/');
- await page.getByRole('navigation').getByRole('button',{name:'Type'}).click();
+ await page.getByRole('navigation').getByRole('button',{name:'Scribe'}).click();
  await page.getByRole('button',{name:'Choose passage'}).click();
  await expect(page.getByLabel('Bible book').locator('option')).toHaveCount(66);
  await page.getByLabel('Search Scripture references').fill('John 3:16');
@@ -101,13 +101,15 @@ test('legacy manuscript and selected passage survive library expansion',async({p
  await page.goto('/');
  await expect(page.getByText('1 verse personally copied')).toBeVisible();
  await expect(page.locator('.manuscript-paper')).toContainText('LORD');
- await page.getByRole('navigation').getByRole('button',{name:'Type'}).click();
+ await page.getByRole('navigation').getByRole('button',{name:'Scribe'}).click();
  await expect(page.getByLabel('Scripture passage')).toHaveValue('Psalm 1:2');
  await expect(page.getByLabel('Type the verse')).toHaveValue('But his delight');
 });
 
-test('passage range remains active as completed verses advance',async({page})=>{await page.goto('/');await page.getByRole('navigation').getByRole('button',{name:'Type'}).click();await page.getByRole('button',{name:'Choose passage'}).click();await page.getByRole('button',{name:'Whole chapter'}).click();await page.getByRole('button',{name:'Start writing'}).click();await expect(page.locator('.writing-source')).toContainText('Psalm 1:1');await expect(page.locator('.writing-source')).toContainText('1/6');await page.getByLabel('Type the verse').fill('Blessed is the man that walketh not in the counsel of the ungodly, nor standeth in the way of sinners, nor sitteth in the seat of the scornful.');await page.getByRole('button',{name:'Complete verse'}).click();await page.getByRole('button',{name:'Write next verse'}).click();await expect(page.locator('.writing-source')).toContainText('Psalm 1:2');await expect(page.locator('.writing-source')).toContainText('2/6');await expect(page.locator('.writing-source')).toContainText('1/6 copied');await expect(page.getByLabel('Type the verse')).toBeVisible();await expect(page.locator('.writing-source')).toBeVisible();});
+test('passage range remains active as completed verses advance',async({page})=>{await page.goto('/');await page.getByRole('navigation').getByRole('button',{name:'Scribe'}).click();await page.getByRole('button',{name:'Choose passage'}).click();await page.getByRole('button',{name:'Whole chapter'}).click();await page.getByRole('button',{name:'Start writing'}).click();await expect(page.locator('.writing-source')).toContainText('Psalm 1:1');await expect(page.locator('.writing-source')).toContainText('1/6');await page.getByLabel('Type the verse').fill('Blessed is the man that walketh not in the counsel of the ungodly, nor standeth in the way of sinners, nor sitteth in the seat of the scornful.');await page.getByRole('button',{name:'Complete verse'}).click();await page.getByRole('button',{name:'Write next verse'}).click();await expect(page.locator('.writing-source')).toContainText('Psalm 1:2');await expect(page.locator('.writing-source')).toContainText('2/6');await expect(page.locator('.writing-source')).toContainText('1/6 copied');await expect(page.getByLabel('Type the verse')).toBeVisible();await expect(page.locator('.writing-source')).toBeVisible();});
 
 test('home displays running build identifier',async({page})=>{await page.goto('/');await expect(page.getByLabel('Application build')).toHaveText(/^Build [0-9a-f]{7}$/);});
 
-test('search accepts a range and corrects out-of-bounds verses',async({page})=>{await page.goto('/');await page.getByRole('navigation').getByRole('button',{name:'Type'}).click();await page.getByRole('button',{name:'Choose passage'}).click();await page.getByLabel('Search Scripture references').fill('psalm 1:1-7');await expect(page.getByText('Adjusted to Psalm 1:1–6 to match available verses.')).toBeVisible();await page.getByRole('button',{name:'Psalm 1:1–6',exact:true}).click();await expect(page.getByRole('button',{name:'Choose passage'})).toContainText('Psalm 1:1–6');await expect(page.locator('.writing-source')).toContainText('1/6');await page.getByRole('button',{name:'Choose passage'}).click();await page.getByLabel('Search Scripture references').fill('John 1:1-4');await page.getByLabel('Search Scripture references').press('Enter');await expect(page.getByRole('button',{name:'Choose passage'})).toContainText('John 1:1–4');await expect(page.locator('.writing-source')).toContainText('1/4');});
+test('search accepts a range and corrects out-of-bounds verses',async({page})=>{await page.goto('/');await page.getByRole('navigation').getByRole('button',{name:'Scribe'}).click();await page.getByRole('button',{name:'Choose passage'}).click();await page.getByLabel('Search Scripture references').fill('psalm 1:1-7');await expect(page.getByText('Adjusted to Psalm 1:1–6 to match available verses.')).toBeVisible();await page.getByRole('button',{name:'Psalm 1:1–6',exact:true}).click();await expect(page.getByRole('button',{name:'Choose passage'})).toContainText('Psalm 1:1–6');await expect(page.locator('.writing-source')).toContainText('1/6');await page.getByRole('button',{name:'Choose passage'}).click();await page.getByLabel('Search Scripture references').fill('John 1:1-4');await page.getByLabel('Search Scripture references').press('Enter');await expect(page.getByRole('button',{name:'Choose passage'})).toContainText('John 1:1–4');await expect(page.locator('.writing-source')).toContainText('1/4');});
+
+test('assisted Scribe preserves canonical words and displays earlier verses',async({page})=>{await page.goto('/');await page.getByRole('navigation').getByRole('button',{name:'Scribe'}).click();await page.getByRole('button',{name:'Choose passage'}).click();await page.getByLabel('Search Scripture references').fill('Psalm 1:1-2');await page.getByLabel('Search Scripture references').press('Enter');await page.getByLabel('Type the verse').fill('blessed is the man that walketh not in the counsel of the ungodly nor standeth in the way of sinners nor sitteth in the seat of the scornful');await page.getByRole('button',{name:'Complete verse'}).click();await page.getByRole('button',{name:'Write next verse'}).click();await expect(page.locator('.earlier-source')).toContainText('Blessed is the man');await page.getByLabel('Type the verse').fill('but his delight is in the law of the lord and in his law doth he meditate day and night');await page.getByRole('button',{name:'Complete verse'}).click();await page.getByRole('navigation').getByRole('button',{name:'Home'}).click();await expect(page.getByLabel('Psalm 1 copied verses')).toContainText('But his delight');await expect(page.locator('.chapter-page')).toContainText('2/6 copied');});
