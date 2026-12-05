@@ -17,11 +17,18 @@ jobs:
       - name: Validate existing static app
         run: node scripts/check-static.mjs
       - name: Install dependencies and test new foundation when available
-        if: ${{ hashFiles('package-lock.json') != '' }}
+        if: ${{ hashFiles('package.json') != '' }}
         run: |
-          npm ci
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
           npm run typecheck
           npm run test
           npm run build
           npx playwright install --with-deps chromium
           npm run test:e2e
+
+      - name: Capture dependency lockfile
+        if: ${{ always() && hashFiles('package-lock.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-lock
+          path: package-lock.json
