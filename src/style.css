@@ -27,3 +27,7 @@ section,.manuscript-paper,.explore-grid button,nav{background-image:repeating-li
 .build-label{display:block;font-size:.69rem;letter-spacing:.05em;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
 
 .manuscript-chapters{display:grid;gap:12px}.chapter-page{margin:0}.chapter-page h3{font:400 1.35rem Georgia,serif;margin:0;color:var(--manuscript-ink)}.chapter-scroll{max-height:280px;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;margin:8px 0 14px}.chapter-scroll sup,.writing-source sup{font:600 .72rem Georgia,serif;color:var(--muted);margin-right:4px}.chapter-scroll .handwritten{margin:0 0 10px}.writing-source .earlier-source{opacity:.8;margin-bottom:10px}.writing-source .active-source{border-left:2px solid var(--accent);padding-left:8px}.chapter-page .section-head small{white-space:nowrap}
+
+.meditate-scroll{max-height:55dvh;overflow-y:auto;overscroll-behavior:contain;margin-bottom:0}.meditate-scroll .scripture{margin:0 0 12px;line-height:1.8}.meditate-scroll sup{font:600 .75rem Georgia,serif;color:var(--muted)}.manuscript-gap{display:block;border-top:1px dashed var(--line);padding:8px 0}.meditate-reader input{width:100%;max-width:100%;min-height:44px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}.writing-source{touch-action:pan-y;-webkit-overflow-scrolling:touch}
+
+.writing-focus .writing-source{flex:1 1 0;min-height:40px;overflow-y:auto}.writing-source{overflow-anchor:none}.writing-source .active-source{scroll-margin-top:12px}
