@@ -17,3 +17,30 @@ export function wordCorrection(input:string,canonical:string){
  }
  return null;
 }
+
+function closeWord(a:string,b:string){
+ a=a.toLowerCase().replace(/’/g,"'");b=b.toLowerCase().replace(/’/g,"'");
+ if(a===b||Math.min(a.length,b.length)<3)return false;
+ // Optimal string alignment: insertion, deletion, substitution or adjacent swap.
+ const d=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+ for(let i=0;i<=a.length;i++)d[i][0]=i;
+ for(let j=0;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+ d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+ if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+ }
+ return d[a.length][b.length]<= (Math.min(a.length,b.length)>=7?2:1);
+}
+export function autoCorrectCopy(input:string,canonical:string,finish=false){
+ let value=input;
+ // Only correct completed words, after a delimiter or explicit completion.
+ // Never insert entire missing words; stop at a substantial mismatch.
+ for(let i=0;i<words(canonical).length;i++){
+ const fix=wordCorrection(value,canonical);
+ if(!fix)break;
+ if(fix.end===value.length&&!finish)break;
+ if(!closeWord(fix.actual,fix.expected))break;
+ value=fix.value;
+ }
+ return value;
+}
