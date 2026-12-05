@@ -1,0 +1,5 @@
+import {normalize,type Preferences} from './model';
+const database='abide-rooted-preview';
+function open():Promise<IDBDatabase>{return new Promise((resolve,reject)=>{const r=indexedDB.open(database,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('preferences'))r.result.createObjectStore('preferences');};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(new Error('Storage is blocked'));});}
+export async function load(){const db=await open();try{return await new Promise<Preferences>((resolve,reject)=>{const r=db.transaction('preferences').objectStore('preferences').get('settings');r.onsuccess=()=>resolve(normalize(r.result));r.onerror=()=>reject(r.error);});}finally{db.close();}}
+export async function save(p:Preferences){const db=await open();try{await new Promise<void>((resolve,reject)=>{const t=db.transaction('preferences','readwrite');t.objectStore('preferences').put(p,'settings');t.oncomplete=()=>resolve();t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error);});}finally{db.close();}}
