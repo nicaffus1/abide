@@ -37,3 +37,9 @@ Refine Home, then Scripture activity pages and Garden details. Preserve direct a
 - Three selectable experiences: Be still (quiet reflection without mandatory timer), Reflect (foundational and curated passage-specific questions), Journal (optional private thoughts, prayers and observations).
 - Provide a completion action without requiring written answers, scores or timed participation. Preserve Scripture as the focus.
 - Retain subdued shared garden background and Option B navigation; journal persistence and privacy controls must be implemented and tested separately.
+
+## Approved garden interaction
+- Allow gentle interaction with the living garden: zoom in and inspect fruit and blossoms to discover their associated Scripture milestones.
+- Keep the experience tranquil rather than a free-roaming game. Provide accessible alternatives to gestures and visual hotspots.
+- Use the same shared tree state as other pages, rendered at full color in Garden.
+- Proposed garden layout includes seasonal/growth status, activity totals, fruit and blossom collection, optional nature sounds and an immersive view. Exact layout and controls remain subject to owner approval; animation technology and progression thresholds remain open.
