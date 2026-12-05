@@ -1,0 +1,10 @@
+import { readFile, access } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const html = await readFile('index.html', 'utf8');
+const manifest = JSON.parse(await readFile('manifest.json', 'utf8'));
+assert.ok(html.includes('manifest.json'), 'Manifest must be linked');
+assert.equal(manifest.display, 'standalone');
+assert.ok(manifest.start_url && manifest.scope);
+for (const match of html.matchAll(/(?:src|href)="\.\/([^"?#]+)(?:[?#][^"]*)?"/g)) await access(match[1]);
+for (const icon of manifest.icons ?? []) await access(icon.src);
+console.log('Static entry point, local references and manifest passed.');

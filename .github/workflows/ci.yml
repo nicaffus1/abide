@@ -1,0 +1,27 @@
+name: Abide checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ['setup/**', 'feature/**', 'fix/**']
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate existing static app
+        run: node scripts/check-static.mjs
+      - name: Install dependencies and test new foundation when available
+        if: ${{ hashFiles('package-lock.json') != '' }}
+        run: |
+          npm ci
+          npm run typecheck
+          npm run test
+          npm run build
+          npx playwright install --with-deps chromium
+          npm run test:e2e
