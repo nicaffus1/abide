@@ -1,0 +1,7 @@
+# Development environment
+- Production: existing GitHub Pages deployment; do not change hosting or overwrite legacy app until replacement approved. Current Pages source and protection settings still require verification.
+- Preview: Cloudflare Pages project abide-preview linked to nicaffus1/abide; main production deployments disabled; automatic previews for setup/*, feature/* and fix/*. Build configured for npm run build -> dist, pending Vite foundation. Preview URL must be verified after successful build. No production Firebase configuration in previews.
+- Development: scoped branches; Node 22 for initial CI, subject to dependency compatibility. Preserve existing static app until new foundation passes tests.
+- CI: static smoke checks now; when lockfile exists require install, typecheck, unit tests, build and Playwright Chromium smoke tests. The foundation must provide these scripts; update static checks to match new entry points. Add real-device, offline, migration, security and sync checks as features arrive.
+- Owner approves every merge. Configure required CI checks and main protection after a successful run. Keep preview separate from production and never use real private data in previews.
+- This PR adds checks only; no app feature or production deployment configuration changes. Cloudflare preview project created separately. Rollback: revert PR and disable preview builds if needed.
