@@ -22,5 +22,11 @@
 - Accounts: immediate use without registration; optional accounts enable backup and cross-device synchronization.
 - Offline-first: core Scripture activities and tree progression available offline after initial setup, with automatic synchronization on reconnection for signed-in users.
 
-## Open decisions
-Audience, onboarding, privacy and data lifecycle details, notification preferences, precise growth and recovery mechanics, content curation, conflict resolution and release scope remain to be defined. Preserve earned milestones during wilting is a proposed safeguard, not yet explicitly approved. Tree progression should not be presented as a measure of spiritual maturity.
+- Onboarding: brief and skippable; introduce Abide, plant the tree and establish the first Scripture goal.
+- Notifications: optional, individually adjustable daily reminders, memorization reviews and gentle encouragement after inactivity.
+- Privacy: completely private Scripture experience; no social features or public profiles.
+- Audience: all ages, with simplicity for beginners and depth for experienced Christians.
+- Initial release: Scripture typing, memorization, meditation and basic tree progression; advanced features follow.
+
+## Release and implementation details
+The full product vision guides design; initial release prioritizes the four core experiences. Offline access and privacy are architectural requirements, not afterthoughts. Detailed release acceptance criteria, age-appropriate account/privacy safeguards, notification timing, content curation, sync conflict resolution, and precise tree growth mechanics remain to be specified. Preserving earned milestones during wilting is a proposed safeguard. Tree progression should not be presented as a measure of spiritual maturity.
