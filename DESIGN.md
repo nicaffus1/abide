@@ -38,8 +38,9 @@ Refine Home, then Scripture activity pages and Garden details. Preserve direct a
 - Provide a completion action without requiring written answers, scores or timed participation. Preserve Scripture as the focus.
 - Retain subdued shared garden background and Option B navigation; journal persistence and privacy controls must be implemented and tested separately.
 
-## Approved garden interaction
-- Allow gentle interaction with the living garden: zoom in and inspect fruit and blossoms to discover their associated Scripture milestones.
-- Keep the experience tranquil rather than a free-roaming game. Provide accessible alternatives to gestures and visual hotspots.
-- Use the same shared tree state as other pages, rendered at full color in Garden.
-- Proposed garden layout includes seasonal/growth status, activity totals, fruit and blossom collection, optional nature sounds and an immersive view. Exact layout and controls remain subject to owner approval; animation technology and progression thresholds remain open.
+## Approved garden experience
+- Owner's latest decision supersedes the earlier gentle-interaction proposal: make Garden peaceful animated scenery, not an interactive exploration experience.
+- Prioritize an unobstructed, full-color view of the lifelong tree beside the river, with gently flowing water, drifting petals, swaying grass and seasonal changes.
+- Keep Scripture-related fruit and blossoms and tree progression as approved in PRODUCT.md. Interactive fruit hotspots and zoom-based discovery are no longer required.
+- Recommended minimal controls: navigation, optional sound and reduced motion. Detailed milestone display, sound implementation and final animation assets remain to be decided.
+- Other pages retain the same garden in a subdued background.
