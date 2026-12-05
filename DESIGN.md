@@ -19,3 +19,15 @@ Refine Home, then Scripture activity pages and Garden details. Preserve direct a
 - Explore Scripture shortcuts for books, topics and plans.
 - Persistent Option B bottom navigation.
 - Owner approved the original Home proposal; alternatives A–C were explored but not individually selected. Example copy, progress values and exact spacing remain illustrative.
+
+## Approved Scripture typing layout
+- Transcribe header with typing preferences; passage selector with KJV reference, verse position and progress indicator.
+- Readable Scripture display with character-level feedback and a separate typing input, as in the original proposal. Precise mode requires corrections before advancing; relaxed mode highlights errors without blocking progress.
+- Allow book, chapter or passage selection, automatic save/resume, personalized daily goals and distraction-free focus mode. Hide bottom navigation while actively typing where appropriate to preserve mobile keyboard space.
+- Keep the shared subdued garden behind readable content. Example passage, progress and exact sizing are illustrative; switching modes should not discard saved progress.
+
+## Approved memorization layout
+- Memorize header with preferences access; prominent daily review card with due count and start action.
+- Currently learning card showing passage reference, Scripture and learning stages: repetition, missing words, first-letter hints, full recall and mastered; provide resume action.
+- Provide mastered-verse count and Add Scripture action. Previously mastered passages return for scheduled review.
+- Retain shared subdued garden and Option B navigation. Counts and sample passages are illustrative; review scheduling and mastery criteria remain implementation decisions.
