@@ -173,7 +173,7 @@ function home() {
    <div class="home-hero-copy"><span class="eyebrow">Providence Missionary Baptist Church</span><h1>${greeting}</h1>
    <p>${user?"Your church family, gathered in one place.":"Worship. Pray. Connect. Serve."}</p>
    <div class="home-hero-actions">${user?'<a class="button" href="#account">My Providence</a>':'<a class="button" href="#account">Sign in</a>'}</div></div>
-   <div class="home-hero-art" aria-hidden="true"><img src="assets/dove-source.jpg" alt=""></div>
+   <div class="home-hero-art" aria-hidden="true"><img src="assets/icon-black-512.png?v=2" alt=""></div>
  </section>
  ${isApproved()?'<div id="home-responsibilities"></div>':""}
  <section class="home-section home-personal-strip"><div class="personal-avatar" aria-hidden="true">${escapeHTML(memberInitials())}</div><div><span class="eyebrow">Your Providence</span><strong>${user?"Keep growing with your church family":"Join your church family"}</strong><small>${user?"View your profile, service, prayers and groups.":"Create a member account to unlock personal features."}</small></div><a href="#account" aria-label="Open My Providence">›</a></section>
