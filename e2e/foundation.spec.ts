@@ -4,7 +4,7 @@ test('complete a sample daily journey',async({page})=>{
  await page.getByRole('navigation').getByRole('button',{name:'Type'}).click();
  await page.getByLabel('Type the verse').fill('But his delight is in the law of the LORD; and in his law doth he meditate day and night.');
  await page.getByRole('button',{name:'Complete verse'}).click();
- await expect(page.getByRole('button',{name:'Completed today'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Copied to manuscript'})).toBeVisible();
  await page.getByRole('navigation').getByRole('button',{name:'Memory'}).click();
  for(let i=0;i<4;i++) await page.getByRole('button',{name:'Continue practice'}).click();
  await expect(page.getByRole('button',{name:'Practice complete'})).toBeVisible();
@@ -16,4 +16,35 @@ test('complete a sample daily journey',async({page})=>{
  await expect(page.getByText('3/3',{exact:true})).toBeVisible();
  await page.reload();
  await expect(page.getByText('3/3',{exact:true})).toBeVisible();
+});
+
+test('manuscript gates all study, preserves verified copies and unfinished drafts',async({page})=>{
+ await page.goto('/');
+ await expect(page.getByRole('heading',{name:'My Manuscript'})).toBeVisible();
+ await page.getByRole('navigation').getByRole('button',{name:'Memory'}).click();
+ await expect(page.getByRole('heading',{name:'Begin with copying.'})).toBeVisible();
+ await page.getByRole('navigation').getByRole('button',{name:'Meditate'}).click();
+ await expect(page.getByRole('heading',{name:'Begin with copying.'})).toBeVisible();
+ await page.getByRole('button',{name:'Copy Scripture'}).click();
+ await page.getByLabel('Type the verse').fill('But his delight');
+ await page.getByLabel('Scripture passage').selectOption('0');
+ await page.getByLabel('Scripture passage').selectOption('1');
+ await expect(page.getByLabel('Type the verse')).toHaveValue('But his delight');
+ await page.getByRole('button',{name:'precise mode'}).click();
+ await page.getByLabel('Type the verse').fill('Xut his delight is in the law of the LORD; and in his law doth he meditate day and night.');
+ await expect(page.getByRole('button',{name:'Complete verse'})).toBeDisabled();
+ await page.getByLabel('Type the verse').fill('But his delight is in the law of the LORD; and in his law doth he meditate day and night.');
+ await page.getByRole('button',{name:'Complete verse'}).click();
+ await page.getByRole('navigation').getByRole('button',{name:'Home'}).click();
+ await expect(page.getByText('1 verse personally copied')).toBeVisible();
+ await page.reload();
+ await expect(page.getByText('1 verse personally copied')).toBeVisible();
+ await page.getByRole('navigation').getByRole('button',{name:'Meditate'}).click();
+ await expect(page.getByLabel('Scripture passage').locator('option')).toHaveCount(1);
+ await expect(page.getByRole('button',{name:'Reflect',exact:true})).toHaveCount(0);
+ await page.getByRole('navigation').getByRole('button',{name:'Type'}).click();
+ await page.getByLabel('Scripture passage').selectOption('0');
+ await page.getByRole('navigation').getByRole('button',{name:'Memory'}).click();
+ await expect(page.getByLabel('Scripture passage')).toHaveValue('1');
+ await expect(page.getByLabel('Scripture passage').locator('option')).toHaveCount(1);
 });
