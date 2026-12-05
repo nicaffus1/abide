@@ -8,8 +8,8 @@
 - Use accessible foreground contrast, readable content surfaces, adjustable background visibility and reduced-motion support. Transition smoothly where motion preferences permit. Limit animation workload and support a static fallback.
 - Exact default opacity, typography, final artwork, animation implementation and individual page layouts remain open. The prototype is illustrative, not production code.
 
-## Next design step
-Refine Home, then Scripture activity pages and Garden details. Preserve direct access to all activities and the guided daily routine.
+## Design checkpoint
+Primary page layouts and settings are approved below. Preserve direct access to all activities and the guided daily routine.
 
 ## Approved Home layout
 - Rooted header with Abide wordmark and settings access.
@@ -54,3 +54,10 @@ Refine Home, then Scripture activity pages and Garden details. Preserve direct a
 - Launch with three freely selectable garden themes and expand over time. No milestone or payment required to select launch themes. Specific environments and final assets remain to be approved.
 
 - Approved launch environments: Mountain Refuge (alpine river and mountain valley), Evening Stillness (moonlit river and fireflies), and Golden Meadow (warm open fields and winding river). All three are freely selectable; original artwork and final animation assets remain to be produced. Default environment remains undecided.
+
+## Approved settings layout
+- Four expandable categories: Scripture experience (daily goals, translation, typing mode, text size); Appearance & garden (theme, light/dark/system, background visibility, full/reduced animation, nature sounds); Reminders (daily Scripture time, memory reviews, inactivity encouragement, individually optional); Account & privacy (optional registration, backup and sync, export and deletion of personal data, About Abide and biblical foundation).
+- Use progressive disclosure, accessible controls, shared subdued garden background and concise labels. Actual functionality and privacy/security safeguards require implementation and testing.
+
+## Design status
+Owner approved the settings layout and primary design direction. Proceed to technical architecture; remaining asset, typography, default-theme, detailed growth and implementation decisions are not finalized. No application implementation is implied by this document.
