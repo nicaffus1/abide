@@ -10,3 +10,12 @@
 
 ## Next design step
 Refine Home, then Scripture activity pages and Garden details. Preserve direct access to all activities and the guided daily routine.
+
+## Approved Home layout
+- Rooted header with Abide wordmark and settings access.
+- Prominent tappable garden/tree preview; the shared subdued garden remains behind page content.
+- Welcoming Scripture-centered heading.
+- Today's Journey card with transcription, memorization and meditation, completion indicators, and a primary resume action.
+- Explore Scripture shortcuts for books, topics and plans.
+- Persistent Option B bottom navigation.
+- Owner approved the original Home proposal; alternatives A–C were explored but not individually selected. Example copy, progress values and exact spacing remain illustrative.
