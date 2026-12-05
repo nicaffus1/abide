@@ -91,6 +91,7 @@ test('complete Bible reference navigation and offline copying',async({page,conte
  await page.getByRole('button',{name:'Complete verse'}).click();
  await page.getByRole('button',{name:'Write next verse'}).click();
  await expect(page.getByLabel('Scripture passage')).toHaveValue('Genesis 1:2');
+ if(await page.getByRole('button',{name:'Done',exact:true}).isVisible()) await page.getByRole('button',{name:'Done',exact:true}).click();
  await page.getByRole('navigation').getByRole('button',{name:'Meditate'}).click();
  await expect(page.getByLabel('Scripture passage').locator('option')).toHaveCount(1);
  await expect(page.getByLabel('Scripture passage')).toHaveValue('Genesis 1:1');
