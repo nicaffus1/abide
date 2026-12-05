@@ -52,3 +52,5 @@ Refine Home, then Scripture activity pages and Garden details. Preserve direct a
 - Design a modular scene/theme system so additional environments can be introduced without rewriting progression. Theme selection belongs in appearance settings; exact launch theme count, artwork, theme names and asset loading strategy remain open.
 
 - Launch with three freely selectable garden themes and expand over time. No milestone or payment required to select launch themes. Specific environments and final assets remain to be approved.
+
+- Approved launch environments: Mountain Refuge (alpine river and mountain valley), Evening Stillness (moonlit river and fireflies), and Golden Meadow (warm open fields and winding river). All three are freely selectable; original artwork and final animation assets remain to be produced. Default environment remains undecided.
