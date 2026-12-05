@@ -50,3 +50,5 @@ Refine Home, then Scripture activity pages and Garden details. Preserve direct a
 - Keep the lifelong tree, unlocked fruit/blossoms, milestones and Scripture progress independent of the selected environment; changing themes must not reset progress.
 - The selected environment is shared across the full-color Garden page and the subdued background on other pages.
 - Design a modular scene/theme system so additional environments can be introduced without rewriting progression. Theme selection belongs in appearance settings; exact launch theme count, artwork, theme names and asset loading strategy remain open.
+
+- Launch with three freely selectable garden themes and expand over time. No milestone or payment required to select launch themes. Specific environments and final assets remain to be approved.
