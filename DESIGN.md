@@ -44,3 +44,9 @@ Refine Home, then Scripture activity pages and Garden details. Preserve direct a
 - Keep Scripture-related fruit and blossoms and tree progression as approved in PRODUCT.md. Interactive fruit hotspots and zoom-based discovery are no longer required.
 - Recommended minimal controls: navigation, optional sound and reduced motion. Detailed milestone display, sound implementation and final animation assets remain to be decided.
 - Other pages retain the same garden in a subdued background.
+
+## Approved garden personalization
+- Users may switch between garden themes/environments to suit their preferred atmosphere.
+- Keep the lifelong tree, unlocked fruit/blossoms, milestones and Scripture progress independent of the selected environment; changing themes must not reset progress.
+- The selected environment is shared across the full-color Garden page and the subdued background on other pages.
+- Design a modular scene/theme system so additional environments can be introduced without rewriting progression. Theme selection belongs in appearance settings; exact launch theme count, artwork, theme names and asset loading strategy remain open.
