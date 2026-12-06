@@ -64,3 +64,8 @@ body:has(.garden-page) .backdrop .sacred-scene{transform:translateY(-12%);overfl
 body:has(.garden-page) .backdrop{background:#282622;overflow:hidden}
 body:has(.garden-caption[data-period="day"]) .backdrop,body:has(.garden-caption[data-period="morning"]) .backdrop{background:#e8dfce}
 body:has(.garden-caption[data-period="evening"]) .backdrop{background:#6c5340}
+
+/* Gentle motion only in the full garden; keep the roots anchored. */
+@keyframes sacred-breeze{0%,100%{transform:rotate(-.55deg)}50%{transform:rotate(.65deg)}}
+@media(prefers-reduced-motion:no-preference){.scene.sacred-scene .tree-sway{transform-box:view-box;transform-origin:450px 765px;animation:sacred-breeze 14s ease-in-out infinite!important}}
+.garden-growth-preview{color:#392c21;padding:4px 10px 8px;border-radius:10px;background:#fff7e517;font-size:.72rem}.garden-growth-preview[data-period="night"],.garden-growth-preview[data-period="evening"]{color:#fff2d8;background:#211b171c;text-shadow:0 1px 3px #18130e}.growth-preview-head,.growth-preview-labels{display:flex;align-items:center;justify-content:space-between;gap:8px}.growth-preview-head label{border:0;padding:0;font-size:inherit}.preview-reset{min-height:36px;font-size:.7rem;color:inherit;text-decoration:underline;padding:4px 0}.garden-growth-preview input[type=range]{width:100%;height:26px;accent-color:#b99a60;margin:0}.growth-preview-labels strong{font-weight:600}.garden-page .garden-caption{padding:10px 14px}.garden-page .garden-caption .garden-verse{font-size:clamp(.95rem,4vw,1.15rem);line-height:1.5}

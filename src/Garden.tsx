@@ -28,7 +28,7 @@ function tree(stage:GrowthStage){
  return {branches,tips};
 }
 const trees=Array.from({length:8},(_,i)=>tree(i as GrowthStage));
-export const Garden=memo(function Garden({theme,stage=0,period='day'}:{theme:Theme;motion?:boolean;stage?:GrowthStage;period?:GardenPeriod}){
+export const Garden=memo(function Garden({theme,stage=0,period='day',motion=false}:{theme:Theme;motion?:boolean;stage?:GrowthStage;period?:GardenPeriod}){
  const id=useId().replace(/[^a-zA-Z0-9_-]/g,'');const u=(s:string)=>'url(#'+id+s+')';
  const [paper,edge,bark,gold,ivory,bronze]=palettes[theme];
  const night=period==='night',evening=period==='evening',morning=period==='morning';
@@ -50,7 +50,7 @@ export const Garden=memo(function Garden({theme,stage=0,period='day'}:{theme:The
  <g fill="none" stroke={light} opacity=".13">{Array.from({length:35},(_,i)=><path key={i} d={'M'+(rand(i+22)*900-150)+' '+(620+rand(i+12)*220)+'q180 -16 380 3'} strokeWidth={.5+rand(i+44)*2}/>)}</g>
  <ellipse cx="450" cy="774" rx={stage===0?38:80+stage*19} ry="30" fill={u('ground')}/>
  <g opacity=".7" fill={gold}>{Array.from({length:stage===0?15:40+stage*8},(_,i)=><ellipse key={i} cx={450+(rand(i+12)-.5)*(stage===0?65:150+stage*45)} cy={767+(rand(i+123)-.5)*32} rx={1+rand(i+91)*3} ry={.5+rand(i+8)*1.4} transform={'rotate('+rand(i+8)*180+' 450 767)'}/>)}</g>
- {stage===0?<g transform="translate(450 763) rotate(-29)" filter={u('shadow')}><ellipse rx="7" ry="13" fill={u('wood')}/><path d="M0 -10Q-3 0 0 10" fill="none" stroke={ivory} opacity=".65"/></g>:<>
+ {stage===0?<g transform="translate(450 763) rotate(-29)" filter={u('shadow')}><ellipse rx="7" ry="13" fill={u('wood')}/><path d="M0 -10Q-3 0 0 10" fill="none" stroke={ivory} opacity=".65"/></g>:<g className={motion?"tree-sway":"tree-still"}>
  <g fill="none" strokeLinecap="round" strokeLinejoin="round" filter={u('shadow')}>
  {stage>2&&Array.from({length:7},(_,i)=><path key={i} d={'M450 752Q'+(450+(i-3)*12)+' 773 '+(450+(i-3)*22)+' '+(774+rand(i)*13)} stroke={u('wood')} strokeWidth={2+stage*.65}/>)}
  {branches.map((b,i)=><g key={i}><path d={'M'+b.x+' '+b.y+'Q'+b.cx+' '+b.cy+' '+b.ex+' '+b.ey} stroke={u('wood')} strokeWidth={Math.max(.65,b.w)}/>{b.w>4&&<path d={'M'+(b.x-b.w*.17)+' '+b.y+'Q'+(b.cx-b.w*.12)+' '+b.cy+' '+b.ex+' '+b.ey} stroke={ivory} strokeOpacity=".36" strokeWidth={b.w*.12}/>}</g>)}
@@ -60,6 +60,6 @@ export const Garden=memo(function Garden({theme,stage=0,period='day'}:{theme:The
  return <g key={j+'-'+i} transform={'translate('+x+' '+y+') rotate('+(rand(s+2)*360)+')'}><path d={'M0 '+(-l)+'Q'+w+' '+(-l*.65)+' '+w+' 0Q'+w*.8+' '+l*.6+' 0 '+l+'Q'+(-w)+' '+l*.4+' '+(-w)+' 0Q'+(-w)+' '+(-l*.65)+' 0 '+(-l)+'Z'} fill={u(stage>=6&&i%3===0?'pearl':i%4===0?'pearl':'leaf')} opacity={.79+rand(s+3)*.21}/><path d={'M0 '+(-l*.8)+'Q-1 0 0 '+l*.8} stroke={ivory} strokeWidth=".65" fill="none" opacity=".64"/></g>;
  }))}</g>
  {stage===7&&tips.filter((_,i)=>i%3===0).map((t,i)=><g key={i} transform={'translate('+t.x+' '+(t.y+20)+')'}><path d="M0 -9q3 -7 1 -11" stroke={bark} fill="none" strokeWidth="1.8"/><ellipse rx="8" ry="10" fill={u('fruit')} stroke={bronze} strokeWidth=".8"/></g>)}
- </>}
+ </g>}
  </svg>;
 });
