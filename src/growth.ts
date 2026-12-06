@@ -19,12 +19,12 @@ export function gardenScene(art:GardenArtwork|undefined,stage:GrowthStage,period
  return scene?.[period]||scene?.day||scene?.evening;
 }
 
-export const visualStages=['Planted','Sprouting','First leaves','Seedling','Deepening roots','Sapling','Young branches','Young tree','First graft','Kiwi buds','Kiwi fruit','Apple graft','Apple buds','Apple fruit','Citrus graft','Citrus buds','Citrus fruit','Fig graft','Fig buds','Fig fruit','Pomegranate graft','Pomegranate buds','Pomegranate fruit','Pear graft','Pear buds','Fruitful'] as const;
-export const visualThresholds=[0,1,3,10,20,50,100,200,260,320,400,480,560,600,720,850,1000,1150,1300,1500,1700,1900,2100,2350,2600,3000] as const;
+export const visualStages=["Planted","Sprouting","First leaves","Seedling","Deepening roots","Sapling","Young branches","Young tree","Kiwi graft","Kiwi shoot","Kiwi branching","Kiwi foliage","Kiwi blossoms","Kiwi young fruit","Kiwi ripe fruit","Apple graft","Apple shoot","Apple branching","Apple foliage","Apple blossoms","Apple young fruit","Apple ripe fruit","Citrus graft","Citrus shoot","Citrus branching","Citrus foliage","Citrus blossoms","Citrus young fruit","Citrus ripe fruit","Fig graft","Fig shoot","Fig branching","Fig foliage","Fig blossoms","Fig young fruit","Fig ripe fruit","Pomegranate graft","Pomegranate shoot","Pomegranate branching","Pomegranate foliage","Pomegranate blossoms","Pomegranate young fruit","Pomegranate ripe fruit","Pear graft","Pear shoot","Pear branching","Pear foliage","Pear blossoms","Pear young fruit","Fruitful"] as const;
+export const visualThresholds=[0,1,3,10,20,50,100,200,260,293,327,360,393,427,460,480,515,550,585,620,655,690,720,783,847,910,973,1037,1100,1150,1233,1317,1400,1483,1567,1650,1700,1800,1900,2000,2100,2200,2300,2350,2458,2567,2675,2783,2892,3000] as const;
 export function visualGrowth(copied:number,meditated:number,practiced:number){
  let n=0;for(let i=1;i<visualThresholds.length;i++)if(copied>=visualThresholds[i])n=i;
- if(meditated<10)n=Math.min(n,18);
- if(practiced<30)n=Math.min(n,24);
+ if(meditated<10)n=Math.min(n,28);
+ if(practiced<30)n=Math.min(n,48);
  return n;
 }
 export const previewPeriods=['morning','day','evening','night'] as const;

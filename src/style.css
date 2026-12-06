@@ -82,3 +82,10 @@ body:has(.garden-page) .backdrop .sacred-scene{transform:none;opacity:.18}
 @keyframes sacred-fruit-fall{0%,79%{opacity:0;transform:translateY(0)}81%{opacity:.85}94%{opacity:.85;transform:translateY(175px)}100%{opacity:0;transform:translateY(185px)}}
 @media(prefers-reduced-motion:no-preference){.garden-artwork .scene.sacred-scene .tree-sway{animation:sacred-breeze-visible 9s ease-in-out infinite!important;transform-box:view-box;transform-origin:450px 765px}.garden-artwork .scene .garden-drifting-leaf{animation:sacred-leaf-fall 23s linear infinite!important}.garden-artwork .scene .garden-falling-fruit{animation:sacred-fruit-fall 47s linear infinite!important}}
 @media(prefers-reduced-motion:reduce){.garden-artwork .scene .tree-sway,.garden-artwork .scene .garden-drifting-leaf,.garden-artwork .scene .garden-falling-fruit{animation:none!important}.garden-drifting-leaf,.garden-falling-fruit{opacity:0}}
+
+/* One uninterrupted canvas; no ghost tree or inset artwork rectangle. */
+body:has(.garden-page) .backdrop{background:radial-gradient(ellipse at 50% 35%,#514332,#282622 62%,#151514)}
+body:has(.garden-caption[data-period="day"]) .backdrop{background:radial-gradient(ellipse at 50% 35%,#f5edda,#e8dfce 62%,#b9a688)}
+body:has(.garden-caption[data-period="morning"]) .backdrop{background:radial-gradient(ellipse at 30% 30%,#fff5dc,#e8dfce 62%,#b9a688)}
+body:has(.garden-caption[data-period="evening"]) .backdrop{background:radial-gradient(ellipse at 73% 35%,#d4b58b,#a18a70 62%,#6c5340)}
+.garden-artwork{height:clamp(250px,46dvh,540px)}
