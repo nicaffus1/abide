@@ -1,8 +1,12 @@
 import {useId,memo} from 'react';
 import type {Theme} from './model';
+import {gardenScene,growthStages,periodNames,type GardenArtwork,type GrowthStage,type GardenPeriod} from './growth';
+const modules=import.meta.glob<GardenArtwork>('./garden-art.json',{eager:true,import:'default'});
+const artwork=modules['./garden-art.json'];
+export const paintedGardenAvailable=Boolean(artwork?.scenes&&Object.keys(artwork.scenes).length===8);
 const palettes:Record<Theme,string[]>={'Mountain Refuge':['#8eafbb','#f4e8cb','#526d76','#74918b','#a4b29b','#384f42','#71999b','#d9aeb4'],'Evening Stillness':['#17263d','#9b8297','#424c69','#56697a','#6a8181','#263d42','#526f91','#bfa2cb'],'Golden Meadow':['#d4a980','#fff0c7','#947c70','#ac987c','#c2bf8a','#526447','#8eaaa1','#e7bd9c']};
 const rand=(n:number)=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
-export const Garden=memo(function Garden({theme}:{theme:Theme;motion?:boolean}){
+const LegacyGarden=memo(function LegacyGarden({theme}:{theme:Theme}){
 const id=useId().replace(/:/g,'');const [sky,light,far,mid,meadow,shade,water,flower]=palettes[theme];const evening=theme==='Evening Stillness';const ref=(s:string)=>'url(#'+id+s+')';
 return <svg className="scene" viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid slice" role="img" aria-label={theme+' garden illustration'}>
 <defs><linearGradient id={id+'sky'} x1="0" y1="0" x2="0" y2="1"><stop stopColor={sky}/><stop offset="1" stopColor={light}/></linearGradient><linearGradient id={id+'land'} x2="0" y2="1"><stop stopColor={meadow}/><stop offset="1" stopColor={shade}/></linearGradient><linearGradient id={id+'river'} x1="0" y1="0" x2=".7" y2="1"><stop stopColor={light}/><stop offset=".28" stopColor={water}/><stop offset="1" stopColor={shade}/></linearGradient><radialGradient id={id+'glow'}><stop stopColor={light} stopOpacity=".8"/><stop offset="1" stopColor={light} stopOpacity="0"/></radialGradient><radialGradient id={id+'bloom'} cx=".35" cy=".25"><stop stopColor={light}/><stop offset=".45" stopColor={flower}/><stop offset="1" stopColor={evening?'#605d81':'#9a777d'}/></radialGradient><filter id={id+'blur'}><feGaussianBlur stdDeviation="13"/></filter></defs>
@@ -20,3 +24,9 @@ return <svg className="scene" viewBox="0 0 900 1200" preserveAspectRatio="xMidYM
 <g strokeLinecap="round">{Array.from({length:190},(_,i)=>{const x=rand(i+500)*900,y=890+rand(i+140)*310;if(x>370&&x<790&&y<1130)return null;const h=8+rand(i+300)*35;return <path key={i} d={'M'+x+' '+y+'q'+(-h*.4)+' '+(-h*.6)+' '+(-h*.15)+' '+(-h)} stroke={i%4===0?meadow:shade} strokeWidth={1+rand(i+18)*2} opacity=".65"/>})}</g>
 
 </svg>},(a,b)=>a.theme===b.theme);
+
+export const Garden=memo(function Garden({theme,stage=0,period='day'}:{theme:Theme;motion?:boolean;stage?:GrowthStage;period?:GardenPeriod}){
+ const scene=paintedGardenAvailable?gardenScene(artwork,stage,period):undefined;
+ if(scene){const exact=!!artwork?.scenes[stage]?.[period];return <img className={'scene painted-scene'+(exact?'':' lighting-'+period)} src={scene} alt={growthStages[stage]+' garden, '+periodNames[period]} draggable={false} decoding="async"/>;}
+ return <div className={'scene garden-fallback lighting-'+period}><LegacyGarden theme={theme}/></div>;
+});
