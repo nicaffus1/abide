@@ -106,3 +106,6 @@ body:has(.garden-caption[data-period="evening"]) .backdrop{background:radial-gra
 @keyframes light-fruit-drop{0%,91%{opacity:0;transform:translateY(0)}92%{opacity:.85}97%{opacity:.85;transform:translateY(85px)}99%,100%{opacity:0;transform:translateY(90px)}}
 @media(prefers-reduced-motion:no-preference){.garden-light-leaf{animation:light-leaf-drift 24s linear infinite}.garden-light-fruit{animation:light-fruit-drop 52s linear infinite}}
 @media(prefers-reduced-motion:reduce){.garden-light-motion{display:none}}
+
+/* Quiet landscape silhouettes extend across the canvas, not an inset card. */
+.garden-landscape{display:block;width:100%;height:100%;pointer-events:none}.backdrop>.garden-landscape{position:absolute;inset:0;opacity:.88}.theme-swatch{position:relative}.theme-swatch>.garden-landscape{position:absolute;inset:0}.garden-page .garden-caption{background:rgba(250,245,235,.19)}.garden-page .garden-caption[data-period="night"],.garden-page .garden-caption[data-period="evening"]{background:rgba(35,29,24,.19)}
