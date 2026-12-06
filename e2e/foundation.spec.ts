@@ -141,14 +141,14 @@ test('garden is a quiet Scripture view with theme controls only in settings',asy
 test('temporary growth preview never changes actual growth',async({page})=>{
  await page.goto('/');await page.getByRole('navigation').getByRole('button',{name:'Garden'}).click();
  const slider=page.getByLabel('Temporary growth preview');await expect(slider).toHaveValue('0');
- await slider.fill('25');await expect(page.getByLabel('Garden growth')).toContainText('Fruitful');await expect(page.locator('.garden-artwork svg')).toHaveAttribute('aria-label',/Fruitful tree/);
+ await slider.fill('49');await expect(page.getByLabel('Garden growth')).toContainText('Fruitful');await expect(page.locator('.garden-artwork svg')).toHaveAttribute('aria-label',/Fruitful tree/);
  await page.getByRole('button',{name:'Reset to actual'}).click();await expect(slider).toHaveValue('0');
  await slider.fill('5');await page.reload();await expect(page.getByLabel('Garden growth')).toContainText('Planted');
 });
 
 test('mature garden shows six grafts and time preview is temporary',async({page})=>{
  await page.goto('/');await page.getByRole('navigation').getByRole('button',{name:'Garden'}).click();
- await page.getByLabel('Temporary growth preview').fill('25');
+ await page.getByLabel('Temporary growth preview').fill('49');
  await expect(page.locator('.garden-artwork [data-graft]')).toHaveCount(6);
  await expect(page.locator('.garden-artwork svg')).toHaveAttribute('preserveAspectRatio','xMidYMid meet');
  await page.getByLabel('Time of day preview').fill('0');
@@ -156,3 +156,5 @@ test('mature garden shows six grafts and time preview is temporary',async({page}
  await page.getByRole('button',{name:'Reset to actual'}).click();
  await expect(page.getByLabel('Garden growth')).toContainText('Planted');
 });
+
+test('grafts progress gradually and remain part of a single garden scene',async({page})=>{await page.goto('/');await page.getByRole('navigation').getByRole('button',{name:'Garden'}).click();const slider=page.getByLabel('Temporary growth preview');await slider.fill('8');await expect(page.locator('.garden-artwork [data-graft="Kiwi"]')).toHaveAttribute('data-phase','0');await slider.fill('14');await expect(page.locator('.garden-artwork [data-graft="Kiwi"]')).toHaveAttribute('data-phase','6');await slider.fill('49');await expect(page.locator('.garden-artwork [data-graft]')).toHaveCount(6);await expect(page.locator('.backdrop svg')).toHaveCount(0);});
