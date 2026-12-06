@@ -89,27 +89,24 @@ export const Garden=memo(function Garden({theme,stage=0,visualStage,period='day'
  <linearGradient id={id+'leaf'} x1="0" y1="0" x2="1" y2="1"><stop stopColor={ivory}/><stop offset=".36" stopColor={bronze}/><stop offset=".68" stopColor={gold}/><stop offset="1" stopColor={bark}/></linearGradient>
  <linearGradient id={id+'pearl'} x1="0" y1="0" x2=".8" y2="1"><stop stopColor="#fff9e9"/><stop offset=".52" stopColor={ivory}/><stop offset="1" stopColor={bronze}/></linearGradient>
  <radialGradient id={id+'fruit'} cx=".3" cy=".25"><stop stopColor="#fff1bd"/><stop offset=".35" stopColor="#d6a34e"/><stop offset="1" stopColor="#79502a"/></radialGradient>
- <filter id={id+'grain'} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
- <filter id={id+'shadow'} x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="2" dy="4" stdDeviation="2" floodColor="#33271d" floodOpacity=".25"/></filter>
  <radialGradient id={id+'ground'}><stop stopColor={bark} stopOpacity=".31"/><stop offset="1" stopColor={bark} stopOpacity="0"/></radialGradient>
  </defs>
- {!fit&&<><rect width="900" height="1100" fill={u('paper')}/><rect width="900" height="1100" filter={u('grain')} opacity={night?.075:.12} style={{mixBlendMode:'multiply'}}/></>}
+ {!fit&&<><rect width="900" height="1100" fill={u('paper')}/></>}
  <ellipse cx="450" cy="774" rx={v===0?24:65+s*15} ry="13" fill={u('ground')}/>
  <g transform={"translate(450 765) scale("+scale+") translate(-450 -765)"}>
- {v===0?<g transform="translate(450 763) rotate(-29)" filter={u('shadow')}><ellipse rx="7" ry="13" fill={u('wood')}/><path d="M0 -10Q-3 0 0 10" fill="none" stroke={ivory} opacity=".65"/></g>:<g className={motion?"tree-sway":"tree-still"}>
- <g fill="none" strokeLinecap="round" strokeLinejoin="round" filter={u('shadow')}>
+ {v===0?<g transform="translate(450 763) rotate(-29)"><ellipse rx="7" ry="13" fill={u('wood')}/><path d="M0 -10Q-3 0 0 10" fill="none" stroke={ivory} opacity=".65"/></g>:<g className="tree-still">
+ <g fill="none" strokeLinecap="round" strokeLinejoin="round">
  {s>2&&Array.from({length:7},(_,i)=><path key={i} d={'M450 752Q'+(450+(i-3)*12)+' 773 '+(450+(i-3)*22)+' '+(774+rand(i)*13)} stroke={u('wood')} strokeWidth={2+s*.65}/>)}
  {branches.map((b,i)=><g key={i}><path d={'M'+b.x+' '+b.y+'Q'+b.cx+' '+b.cy+' '+b.ex+' '+b.ey} stroke={u('wood')} strokeWidth={Math.max(.65,b.w)}/>{b.w>4&&<path d={'M'+(b.x-b.w*.17)+' '+b.y+'Q'+(b.cx-b.w*.12)+' '+b.cy+' '+b.ex+' '+b.ey} stroke={ivory} strokeOpacity=".36" strokeWidth={b.w*.12}/>}</g>)}
  </g>
  {grafts.map((f,i)=>i%2===0?graft(f,i):null)}
- <g filter={u('shadow')}>{tips.flatMap((t,j)=>Array.from({length:leafCount},(_,i)=>{
+ <g>{tips.flatMap((t,j)=>Array.from({length:leafCount},(_,i)=>{
  const seed=t.seed*41+i*17;const radius=(s===1?13:s===2?20:s===3?28:40)*Math.sqrt(rand(seed));const angle=rand(seed+5)*Math.PI*2;const x=t.x+Math.cos(angle)*radius,y=t.y+Math.sin(angle)*radius*.75;const l=s===1?12:5+rand(seed+8)*10;const w=l*(.37+rand(seed+9)*.24);
  return <g key={j+'-'+i} transform={'translate('+x+' '+y+') rotate('+(rand(seed+2)*360)+')'}><path d={'M0 '+(-l)+'Q'+w+' '+(-l*.65)+' '+w+' 0Q'+w*.8+' '+l*.6+' 0 '+l+'Q'+(-w)+' '+l*.4+' '+(-w)+' 0Q'+(-w)+' '+(-l*.65)+' 0 '+(-l)+'Z'} fill={u(s>=6&&i%3===0?'pearl':i%4===0?'pearl':'leaf')} opacity={.79+rand(seed+3)*.21}/><path d={'M0 '+(-l*.8)+'Q-1 0 0 '+l*.8} stroke={ivory} strokeWidth=".65" fill="none" opacity=".64"/></g>;
  }))}</g>
 
  {grafts.map((f,i)=>i%2===1?graft(f,i):null)}
- {motion&&v>=5&&<g className="garden-drifting-leaf" aria-hidden="true"><ellipse cx="390" cy="480" rx="4" ry="8" fill={gold}/></g>}
- {motion&&v>=13&&<g className="garden-falling-fruit" aria-hidden="true"><ellipse cx="390" cy="575" rx="5" ry="7" fill={grafts.filter(f=>v>=f.start+5)[Math.max(0,grafts.filter(f=>v>=f.start+5).length-1)]?.fruit??gold}/></g>}
+
  </g>}
  </g>
  </svg>;
