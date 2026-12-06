@@ -50,3 +50,11 @@ html[data-appearance=dark]{--ink:#eee4d4;--paper:#25221d;--panel:#302b24;--line:
 .hero-art .sacred-scene{width:100%;height:100%}.hero-shade{background:linear-gradient(180deg,#33291e73,transparent 26%,transparent 55%,#33291edb)}
 .garden-page{min-height:calc(100dvh - 85px);gap:24px}.garden-heading,.immersive-header .brand{color:#fff9ec;text-shadow:0 1px 7px #36291e,0 1px 2px #36291e}
 .garden-heading h1{font-weight:400;letter-spacing:-.04em}.garden-caption{border-radius:10px;margin-top:32vh;box-shadow:0 12px 40px #40321e26}.garden-caption h2{font-family:Georgia,serif;font-weight:400;font-size:1.65rem}.garden-caption>small{font-size:.72rem;line-height:1.5}.glass-tag{background:#403326b8}.theme-art{height:95px}.theme-art .sacred-scene{width:100%;height:100%}
+
+/* Let Scripture and the living artwork share the garden without controls. */
+.garden-page{min-height:calc(100dvh - 85px);gap:12px;justify-content:space-between}
+.garden-page .garden-caption{margin-top:auto;margin-bottom:0;padding:14px 18px;border-radius:12px;background:rgba(250,245,235,.70);border:1px solid rgba(255,249,232,.46);box-shadow:0 4px 22px #221a1515;color:#35291d;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.garden-page .garden-caption[data-period="night"],.garden-page .garden-caption[data-period="evening"]{background:rgba(35,29,24,.63);border-color:rgba(231,207,159,.32);color:#fff2d8}
+.garden-page .garden-caption .garden-verse{font:400 clamp(1rem,4.4vw,1.24rem)/1.65 Georgia,serif;color:inherit;margin:0 0 8px}
+.garden-caption cite{display:block;font:500 .72rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.09em;color:inherit;opacity:.95;font-style:normal}
+.garden-heading .garden-growth-status{margin:4px 0;font-size:.75rem}
