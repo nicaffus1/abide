@@ -1,32 +1,65 @@
-import {useId,memo} from 'react';
+import {memo,useId} from 'react';
 import type {Theme} from './model';
-import {gardenScene,growthStages,periodNames,type GardenArtwork,type GrowthStage,type GardenPeriod} from './growth';
-const modules=import.meta.glob<GardenArtwork>('./garden-art.json',{eager:true,import:'default'});
-const artwork=modules['./garden-art.json'];
-export const paintedGardenAvailable=Boolean(artwork?.scenes&&Object.keys(artwork.scenes).length===8);
-const palettes:Record<Theme,string[]>={'Mountain Refuge':['#8eafbb','#f4e8cb','#526d76','#74918b','#a4b29b','#384f42','#71999b','#d9aeb4'],'Evening Stillness':['#17263d','#9b8297','#424c69','#56697a','#6a8181','#263d42','#526f91','#bfa2cb'],'Golden Meadow':['#d4a980','#fff0c7','#947c70','#ac987c','#c2bf8a','#526447','#8eaaa1','#e7bd9c']};
+import {growthStages,periodNames,type GrowthStage,type GardenPeriod} from './growth';
+
+export const paintedGardenAvailable=true;
+const palettes:Record<Theme,string[]>={
+ 'Mountain Refuge':['#e8dfce','#b9a688','#594b3b','#ad8748','#f4e7c9','#c7a66a'],
+ 'Evening Stillness':['#c9c3b8','#89827b','#443c39','#a99b89','#f5eee1','#c8b89e'],
+ 'Golden Meadow':['#e8d3ad','#a47c4d','#573b28','#b08035','#fff0c8','#dbad5d']
+};
 const rand=(n:number)=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
-const LegacyGarden=memo(function LegacyGarden({theme}:{theme:Theme}){
-const id=useId().replace(/:/g,'');const [sky,light,far,mid,meadow,shade,water,flower]=palettes[theme];const evening=theme==='Evening Stillness';const ref=(s:string)=>'url(#'+id+s+')';
-return <svg className="scene" viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid slice" role="img" aria-label={theme+' garden illustration'}>
-<defs><linearGradient id={id+'sky'} x1="0" y1="0" x2="0" y2="1"><stop stopColor={sky}/><stop offset="1" stopColor={light}/></linearGradient><linearGradient id={id+'land'} x2="0" y2="1"><stop stopColor={meadow}/><stop offset="1" stopColor={shade}/></linearGradient><linearGradient id={id+'river'} x1="0" y1="0" x2=".7" y2="1"><stop stopColor={light}/><stop offset=".28" stopColor={water}/><stop offset="1" stopColor={shade}/></linearGradient><radialGradient id={id+'glow'}><stop stopColor={light} stopOpacity=".8"/><stop offset="1" stopColor={light} stopOpacity="0"/></radialGradient><radialGradient id={id+'bloom'} cx=".35" cy=".25"><stop stopColor={light}/><stop offset=".45" stopColor={flower}/><stop offset="1" stopColor={evening?'#605d81':'#9a777d'}/></radialGradient><filter id={id+'blur'}><feGaussianBlur stdDeviation="13"/></filter></defs>
-<rect width="900" height="1200" fill={ref('sky')}/><circle cx="680" cy="220" r="190" fill={ref('glow')}/><circle cx="680" cy="220" r={evening?33:49} fill={light} opacity=".95"/>
-{evening&&Array.from({length:70},(_,i)=><circle key={i} cx={rand(i+1)*900} cy={rand(i+91)*390} r={.5+rand(i+8)*1.5} fill="#fff4da" opacity={.2+rand(i+70)*.6}/>)}
-<g opacity=".25" fill={light} filter={ref('blur')}><path d="M-80 260Q150 190 350 252T980 245L980 282Q650 275 420 287T-80 295Z"/><path d="M-50 395Q230 352 480 395T980 380L980 410H-50Z"/></g>
-<path d="M0 520L80 417 144 456 253 294 292 339 335 293 416 417 485 361 579 450 676 322 735 382 802 340 900 485V800H0Z" fill={far}/><path d="M80 417L144 456 253 294 292 339 335 293 416 417 335 348 306 379 255 319 221 403 180 419Z" fill={light} opacity={theme==='Mountain Refuge'?.68:.14}/><path d="M0 593Q100 474 235 511T480 548Q680 440 900 530V890H0Z" fill={mid}/><path d="M0 668Q220 565 420 636T900 575V1200H0Z" fill={ref('land')}/>
-{Array.from({length:85},(_,i)=>{const x=rand(i+11)*900,y=550+rand(i+211)*115,s=7+rand(i+321)*34;return <path key={i} d={'M'+x+' '+(y-s)+'l'+(-s*.36)+' '+s+'h'+(s*.72)+'Z'} fill={shade} opacity={.18+rand(i+44)*.35}/>})}
-<path d="M565 623C425 652 701 690 560 745S225 812 332 895 664 1028 540 1200H900V966C750 881 535 874 675 795S720 676 597 623Z" fill={ref('river')}/>
-<g className="ripples" stroke={light} strokeLinecap="round" fill="none">{Array.from({length:48},(_,i)=>{const y=705+rand(i+91)*495,x=460+rand(i+17)*400;return <path key={i} d={'M'+x+' '+y+'h'+(12+rand(i+8)*95)} strokeWidth={.8+rand(i+6)*2} opacity={.08+rand(i+20)*.3}/>})}</g>
-<path d="M0 945Q150 822 340 884Q423 940 395 1200H0Z" fill={shade} opacity=".75"/>
-<g transform="translate(252 798)"><path d="M-55 18Q-17 -8 -8 -100L-26 -204 -9 -190 12 -126 31 -220 48 -223 24 -95Q14 -14 64 17L18 9 -8 24Z" fill="#574b43"/><g stroke="#62534c" strokeLinecap="round" fill="none"><path d="M7 -93Q-27 -179 -124 -220M15 -135Q66 -204 129 -227M6 -155Q-8 -239 22 -288M-17 -161Q-80 -183 -149 -181M29 -165Q88 -168 158 -188" strokeWidth="11"/><path d="M-4 -90Q-6 -29 -27 5M11 -87Q18 -28 43 8" stroke="#a39379" opacity=".55" strokeWidth="3"/></g>
-<g className="canopy">{Array.from({length:220},(_,i)=>{const a=rand(i+701)*Math.PI*2,r=Math.sqrt(rand(i+900)),x=Math.cos(a)*188*r,y=-230+Math.sin(a)*112*r;return <ellipse key={i} cx={x} cy={y} rx={9+rand(i+150)*23} ry={6+rand(i+250)*15} fill={ref('bloom')} opacity={.55+rand(i+500)*.4}/>})}{Array.from({length:85},(_,i)=><circle key={i} cx={(rand(i+180)-.5)*280} cy={-310+rand(i+310)*145} r={1+rand(i+10)*2.6} fill={light} opacity=".72"/>)}</g></g>
-<g fill={flower}>{Array.from({length:18},(_,i)=><ellipse className="petal" key={i} cx={140+rand(i+33)*340} cy={550+rand(i+90)*280} rx="3.5" ry="2"  opacity=".6"/>)}</g>
-<g strokeLinecap="round">{Array.from({length:190},(_,i)=>{const x=rand(i+500)*900,y=890+rand(i+140)*310;if(x>370&&x<790&&y<1130)return null;const h=8+rand(i+300)*35;return <path key={i} d={'M'+x+' '+y+'q'+(-h*.4)+' '+(-h*.6)+' '+(-h*.15)+' '+(-h)} stroke={i%4===0?meadow:shade} strokeWidth={1+rand(i+18)*2} opacity=".65"/>})}</g>
-
-</svg>},(a,b)=>a.theme===b.theme);
-
+type Branch={x:number;y:number;ex:number;ey:number;cx:number;cy:number;w:number;depth:number;seed:number};
+function tree(stage:GrowthStage){
+ const branches:Branch[]=[];const tips:{x:number;y:number;seed:number}[]=[];
+ const size=[0,75,135,215,300,380,410,430][stage];
+ const levels=[0,1,2,3,4,5,5,5][stage];
+ function grow(x:number,y:number,len:number,angle:number,w:number,depth:number,seed:number){
+  const a=angle+(rand(seed)-.5)*.16;const ex=x+Math.sin(a)*len,ey=y-Math.cos(a)*len;
+  const cx=x+Math.sin(a-.15)*len*.48,cy=y-Math.cos(a-.15)*len*.52;
+  branches.push({x,y,ex,ey,cx,cy,w,depth,seed});
+  if(depth===0){tips.push({x:ex,y:ey,seed});return;}
+  const spread=.40+rand(seed+8)*.28;
+  grow(ex,ey,len*(.65+rand(seed+1)*.10),a-spread,w*.58,depth-1,seed*3+1);
+  grow(ex,ey,len*(.61+rand(seed+2)*.13),a+spread,w*.55,depth-1,seed*3+2);
+  if(depth>2)grow(cx+(ex-cx)*.3,cy+(ey-cy)*.3,len*.61,a+(seed%2?1:-1)*.85,w*.40,depth-2,seed*3+3);
+ }
+ if(stage>0)grow(450,765,size*.62,-.07,Math.max(2,size*.065),levels,13);
+ return {branches,tips};
+}
+const trees=Array.from({length:8},(_,i)=>tree(i as GrowthStage));
 export const Garden=memo(function Garden({theme,stage=0,period='day'}:{theme:Theme;motion?:boolean;stage?:GrowthStage;period?:GardenPeriod}){
- const scene=paintedGardenAvailable?gardenScene(artwork,stage,period):undefined;
- if(scene){const exact=!!artwork?.scenes[stage]?.[period];return <img className={'scene painted-scene'+(exact?'':' lighting-'+period)} src={scene} alt={growthStages[stage]+' garden, '+periodNames[period]} draggable={false} decoding="async"/>;}
- return <div className={'scene garden-fallback lighting-'+period}><LegacyGarden theme={theme}/></div>;
+ const id=useId().replace(/[^a-zA-Z0-9_-]/g,'');const u=(s:string)=>'url(#'+id+s+')';
+ const [paper,edge,bark,gold,ivory,bronze]=palettes[theme];
+ const night=period==='night',evening=period==='evening',morning=period==='morning';
+ const bg=night?'#282622':evening?'#b19a7c':paper, rim=night?'#151514':evening?'#6c5340':edge;
+ const light=night?'#d2aa65':morning?'#fff5dc':ivory;
+ const {branches,tips}=trees[stage];const leafCount=stage===1?2:stage===2?5:stage===3?9:stage<6?13:19;
+ return <svg className="scene sacred-scene" viewBox="0 0 900 1100" preserveAspectRatio="xMidYMid slice" role="img" aria-label={growthStages[stage]+' tree, '+periodNames[period]}>
+ <defs>
+ <radialGradient id={id+'paper'} cx={morning?'.29':evening?'.73':'.5'} cy=".38" r=".79"><stop stopColor={night?'#514332':light}/><stop offset=".48" stopColor={bg}/><stop offset="1" stopColor={rim}/></radialGradient>
+ <linearGradient id={id+'wood'} x1="0" y1="0" x2="1" y2=".3"><stop stopColor={night?'#261b13':bark}/><stop offset=".45" stopColor={night?'#795938':bronze}/><stop offset=".68" stopColor={night?'#453221':bark}/><stop offset="1" stopColor={night?'#8c6940':edge}/></linearGradient>
+ <linearGradient id={id+'leaf'} x1="0" y1="0" x2="1" y2="1"><stop stopColor={ivory}/><stop offset=".36" stopColor={bronze}/><stop offset=".68" stopColor={gold}/><stop offset="1" stopColor={bark}/></linearGradient>
+ <linearGradient id={id+'pearl'} x1="0" y1="0" x2=".8" y2="1"><stop stopColor="#fff9e9"/><stop offset=".52" stopColor={ivory}/><stop offset="1" stopColor={bronze}/></linearGradient>
+ <radialGradient id={id+'fruit'} cx=".3" cy=".25"><stop stopColor="#fff1bd"/><stop offset=".35" stopColor="#d6a34e"/><stop offset="1" stopColor="#79502a"/></radialGradient>
+ <filter id={id+'grain'} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ <filter id={id+'shadow'} x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="2" dy="4" stdDeviation="2" floodColor="#33271d" floodOpacity=".25"/></filter>
+ <radialGradient id={id+'ground'}><stop stopColor={bark} stopOpacity=".31"/><stop offset="1" stopColor={bark} stopOpacity="0"/></radialGradient>
+ </defs>
+ <rect width="900" height="1100" fill={u('paper')}/><rect width="900" height="1100" filter={u('grain')} opacity={night?.075:.12} style={{mixBlendMode:'multiply'}}/>
+ <g fill="none" stroke={light} opacity=".13">{Array.from({length:35},(_,i)=><path key={i} d={'M'+(rand(i+22)*900-150)+' '+(620+rand(i+12)*220)+'q180 -16 380 3'} strokeWidth={.5+rand(i+44)*2}/>)}</g>
+ <ellipse cx="450" cy="774" rx={stage===0?38:80+stage*19} ry="30" fill={u('ground')}/>
+ <g opacity=".7" fill={gold}>{Array.from({length:stage===0?15:40+stage*8},(_,i)=><ellipse key={i} cx={450+(rand(i+12)-.5)*(stage===0?65:150+stage*45)} cy={767+(rand(i+123)-.5)*32} rx={1+rand(i+91)*3} ry={.5+rand(i+8)*1.4} transform={'rotate('+rand(i+8)*180+' 450 767)'}/>)}</g>
+ {stage===0?<g transform="translate(450 763) rotate(-29)" filter={u('shadow')}><ellipse rx="7" ry="13" fill={u('wood')}/><path d="M0 -10Q-3 0 0 10" fill="none" stroke={ivory} opacity=".65"/></g>:<>
+ <g fill="none" strokeLinecap="round" strokeLinejoin="round" filter={u('shadow')}>
+ {stage>2&&Array.from({length:7},(_,i)=><path key={i} d={'M450 752Q'+(450+(i-3)*12)+' 773 '+(450+(i-3)*22)+' '+(774+rand(i)*13)} stroke={u('wood')} strokeWidth={2+stage*.65}/>)}
+ {branches.map((b,i)=><g key={i}><path d={'M'+b.x+' '+b.y+'Q'+b.cx+' '+b.cy+' '+b.ex+' '+b.ey} stroke={u('wood')} strokeWidth={Math.max(.65,b.w)}/>{b.w>4&&<path d={'M'+(b.x-b.w*.17)+' '+b.y+'Q'+(b.cx-b.w*.12)+' '+b.cy+' '+b.ex+' '+b.ey} stroke={ivory} strokeOpacity=".36" strokeWidth={b.w*.12}/>}</g>)}
+ </g>
+ <g filter={u('shadow')}>{tips.flatMap((t,j)=>Array.from({length:leafCount},(_,i)=>{
+ const s=t.seed*41+i*17;const radius=(stage===1?13:stage===2?20:stage===3?28:40)*Math.sqrt(rand(s));const angle=rand(s+5)*Math.PI*2;const x=t.x+Math.cos(angle)*radius,y=t.y+Math.sin(angle)*radius*.75;const l=stage===1?12:5+rand(s+8)*10;const w=l*(.37+rand(s+9)*.24);
+ return <g key={j+'-'+i} transform={'translate('+x+' '+y+') rotate('+(rand(s+2)*360)+')'}><path d={'M0 '+(-l)+'Q'+w+' '+(-l*.65)+' '+w+' 0Q'+w*.8+' '+l*.6+' 0 '+l+'Q'+(-w)+' '+l*.4+' '+(-w)+' 0Q'+(-w)+' '+(-l*.65)+' 0 '+(-l)+'Z'} fill={u(stage>=6&&i%3===0?'pearl':i%4===0?'pearl':'leaf')} opacity={.79+rand(s+3)*.21}/><path d={'M0 '+(-l*.8)+'Q-1 0 0 '+l*.8} stroke={ivory} strokeWidth=".65" fill="none" opacity=".64"/></g>;
+ }))}</g>
+ {stage===7&&tips.filter((_,i)=>i%3===0).map((t,i)=><g key={i} transform={'translate('+t.x+' '+(t.y+20)+')'}><path d="M0 -9q3 -7 1 -11" stroke={bark} fill="none" strokeWidth="1.8"/><ellipse rx="8" ry="10" fill={u('fruit')} stroke={bronze} strokeWidth=".8"/></g>)}
+ </>}
+ </svg>;
 });

@@ -52,24 +52,24 @@ test('manuscript gates all study, preserves verified copies and unfinished draft
  await expect(page.getByLabel('Scripture passage').locator('option')).toHaveCount(1);
 });
 
-test('Botanical Parchment light and dark manuscript colors remain readable',async({page})=>{
+test('Sacred Serenity light and dark manuscript colors remain readable',async({page})=>{
  await page.goto('/');
  await page.getByRole('button',{name:'Settings'}).click();
  await expect(page.getByRole('status')).toHaveText('Settings stored on this device');
  await page.getByLabel('Appearance',{exact:true}).selectOption('light');
- await expect.poll(()=>page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--paper').trim().toLowerCase())).toBe('#e9e2cf');
+ await expect.poll(()=>page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--paper').trim().toLowerCase())).toBe('#eee7da');
  await page.getByRole('navigation').getByRole('button',{name:'Scribe'}).click();
  await page.getByLabel('Type the verse').fill('But his delight is in the law of the Lord; and in his law doth he meditate day and night.');
  await page.getByRole('button',{name:'Complete verse'}).click();
  await page.getByRole('navigation').getByRole('button',{name:'Home'}).click();
- await expect(page.locator('.manuscript-paper')).toHaveCSS('background-color','rgb(247, 240, 223)');
- await expect(page.locator('.manuscript-paper .handwritten').first()).toHaveCSS('color','rgb(57, 63, 47)');
+ await expect(page.locator('.manuscript-paper')).toHaveCSS('background-color','rgb(251, 245, 233)');
+ await expect(page.locator('.manuscript-paper .handwritten').first()).toHaveCSS('color','rgb(64, 56, 45)');
  await page.getByRole('button',{name:'Settings'}).click();
  await page.getByLabel('Appearance',{exact:true}).selectOption('dark');
- await expect.poll(()=>page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--paper').trim().toLowerCase())).toBe('#18241e');
+ await expect.poll(()=>page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--paper').trim().toLowerCase())).toBe('#25221d');
  await page.getByRole('navigation').getByRole('button',{name:'Home'}).click();
- await expect(page.locator('.manuscript-paper')).toHaveCSS('background-color','rgb(38, 55, 43)');
- await expect(page.locator('.manuscript-paper .handwritten').first()).toHaveCSS('color','rgb(231, 238, 228)');
+ await expect(page.locator('.manuscript-paper')).toHaveCSS('background-color','rgb(52, 46, 37)');
+ await expect(page.locator('.manuscript-paper .handwritten').first()).toHaveCSS('color','rgb(238, 228, 212)');
 });
 
 test('complete Bible reference navigation and offline copying',async({page,context})=>{
