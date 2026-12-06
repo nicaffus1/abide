@@ -89,3 +89,20 @@ body:has(.garden-caption[data-period="day"]) .backdrop{background:radial-gradien
 body:has(.garden-caption[data-period="morning"]) .backdrop{background:radial-gradient(ellipse at 30% 30%,#fff5dc,#e8dfce 62%,#b9a688)}
 body:has(.garden-caption[data-period="evening"]) .backdrop{background:radial-gradient(ellipse at 73% 35%,#d4b58b,#a18a70 62%,#6c5340)}
 .garden-artwork{height:clamp(250px,46dvh,540px)}
+
+/* Battery-friendly garden: static detailed SVG, lightweight independent motion. */
+.garden-artwork{position:relative;isolation:isolate}
+.garden-paper-wash{position:absolute;inset:0;background:radial-gradient(ellipse at 45% 30%,#fff5db,#b9a688)}
+.garden-paper-wash[data-period="evening"]{background:radial-gradient(ellipse at 70% 35%,#d4b58b,#6c5340)}
+.garden-paper-wash[data-period="night"]{background:radial-gradient(ellipse at 50% 35%,#514332,#151514)}
+.theme-swatch{background:linear-gradient(145deg,#f5e9cb,#b9a688)}
+.theme-swatch[data-theme-name="Evening Stillness"]{background:linear-gradient(145deg,#f5eee1,#89827b)}
+.theme-swatch[data-theme-name="Golden Meadow"]{background:linear-gradient(145deg,#fff0c8,#a47c4d)}
+.garden-light-motion{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.garden-light-leaf,.garden-light-fruit{position:absolute;opacity:0;pointer-events:none}
+.garden-light-leaf{left:51%;top:39%;width:5px;height:9px;border-radius:80% 10% 80% 10%;background:#c4a66a}
+.garden-light-fruit{left:57%;top:48%;width:6px;height:8px;border-radius:50%;background:#b88b56}
+@keyframes light-leaf-drift{0%,75%{opacity:0;transform:translate(0,0) rotate(0deg)}77%{opacity:.8}94%{opacity:.65;transform:translate(24px,90px) rotate(65deg)}97%,100%{opacity:0;transform:translate(30px,105px) rotate(85deg)}}
+@keyframes light-fruit-drop{0%,91%{opacity:0;transform:translateY(0)}92%{opacity:.85}97%{opacity:.85;transform:translateY(85px)}99%,100%{opacity:0;transform:translateY(90px)}}
+@media(prefers-reduced-motion:no-preference){.garden-light-leaf{animation:light-leaf-drift 24s linear infinite}.garden-light-fruit{animation:light-fruit-drop 52s linear infinite}}
+@media(prefers-reduced-motion:reduce){.garden-light-motion{display:none}}
