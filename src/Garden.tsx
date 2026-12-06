@@ -83,7 +83,7 @@ export const Garden=memo(function Garden({theme,stage=0,visualStage,period='day'
   </g>;
  }
 
- return <svg className="scene sacred-scene" viewBox="0 0 900 1100" preserveAspectRatio={fit?"xMidYMid meet":"xMidYMid slice"} role="img" aria-label={(visualStage===undefined?growthStages[stage]:visualStages[v])+' tree, '+periodNames[period]}>
+ return <svg className="scene sacred-scene" viewBox={fit?"0 35 900 820":"0 0 900 1100"} preserveAspectRatio={fit?"xMidYMid meet":"xMidYMid slice"} role="img" aria-label={(visualStage===undefined?growthStages[stage]:visualStages[v])+' tree, '+periodNames[period]}>
  <defs>
  <radialGradient id={id+'paper'} cx={morning?'.29':evening?'.73':'.5'} cy=".38" r=".79"><stop stopColor={night?'#514332':light}/><stop offset=".48" stopColor={bg}/><stop offset="1" stopColor={rim}/></radialGradient>
  <linearGradient id={id+'wood'} x1="0" y1="0" x2="1" y2=".3"><stop stopColor={night?'#261b13':bark}/><stop offset=".45" stopColor={night?'#795938':bronze}/><stop offset=".68" stopColor={night?'#453221':bark}/><stop offset="1" stopColor={night?'#8c6940':edge}/></linearGradient>
@@ -92,7 +92,7 @@ export const Garden=memo(function Garden({theme,stage=0,visualStage,period='day'
  <radialGradient id={id+'fruit'} cx=".3" cy=".25"><stop stopColor="#fff1bd"/><stop offset=".35" stopColor="#d6a34e"/><stop offset="1" stopColor="#79502a"/></radialGradient>
  <radialGradient id={id+'ground'}><stop stopColor={bark} stopOpacity=".31"/><stop offset="1" stopColor={bark} stopOpacity="0"/></radialGradient>
  </defs>
- {!fit&&<><rect width="900" height="1100" fill={u('paper')}/><Scenery theme={theme} period={period} embedded/></>}
+ {!fit&&<rect width="900" height="1100" fill={u('paper')}/>}<Scenery theme={theme} period={period} embedded/>
  <ellipse cx="450" cy="774" rx={v===0?24:65+s*15} ry="13" fill={u('ground')}/>
  <g transform={"translate(450 765) scale("+scale+") translate(-450 -765)"}>
  {v===0?<g transform="translate(450 763) rotate(-29)"><ellipse rx="7" ry="13" fill={u('wood')}/><path d="M0 -10Q-3 0 0 10" fill="none" stroke={ivory} opacity=".65"/></g>:<g className="tree-still">
