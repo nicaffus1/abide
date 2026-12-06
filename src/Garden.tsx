@@ -1,3 +1,4 @@
+import {Scenery} from './Scenery';
 import {memo,useId} from 'react';
 import type {Theme} from './model';
 import {growthStages,visualStages,periodNames,type GrowthStage,type GardenPeriod} from './growth';
@@ -91,7 +92,7 @@ export const Garden=memo(function Garden({theme,stage=0,visualStage,period='day'
  <radialGradient id={id+'fruit'} cx=".3" cy=".25"><stop stopColor="#fff1bd"/><stop offset=".35" stopColor="#d6a34e"/><stop offset="1" stopColor="#79502a"/></radialGradient>
  <radialGradient id={id+'ground'}><stop stopColor={bark} stopOpacity=".31"/><stop offset="1" stopColor={bark} stopOpacity="0"/></radialGradient>
  </defs>
- {!fit&&<><rect width="900" height="1100" fill={u('paper')}/></>}
+ {!fit&&<><rect width="900" height="1100" fill={u('paper')}/><Scenery theme={theme} period={period} embedded/></>}
  <ellipse cx="450" cy="774" rx={v===0?24:65+s*15} ry="13" fill={u('ground')}/>
  <g transform={"translate(450 765) scale("+scale+") translate(-450 -765)"}>
  {v===0?<g transform="translate(450 763) rotate(-29)"><ellipse rx="7" ry="13" fill={u('wood')}/><path d="M0 -10Q-3 0 0 10" fill="none" stroke={ivory} opacity=".65"/></g>:<g className="tree-still">

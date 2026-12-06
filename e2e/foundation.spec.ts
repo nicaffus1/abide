@@ -157,7 +157,7 @@ test('mature garden shows six grafts and time preview is temporary',async({page}
  await expect(page.getByLabel('Garden growth')).toContainText('Planted');
 });
 
-test('grafts progress gradually and remain part of a single garden scene',async({page})=>{await page.goto('/');await page.getByRole('navigation').getByRole('button',{name:'Garden'}).click();const slider=page.getByLabel('Temporary growth preview');await slider.fill('8');await expect(page.locator('.garden-artwork [data-graft="Kiwi"]')).toHaveAttribute('data-phase','0');await slider.fill('14');await expect(page.locator('.garden-artwork [data-graft="Kiwi"]')).toHaveAttribute('data-phase','6');await slider.fill('49');await expect(page.locator('.garden-artwork [data-graft]')).toHaveCount(6);await expect(page.locator('.backdrop svg')).toHaveCount(0);});
+test('grafts progress gradually and remain part of a single garden scene',async({page})=>{await page.goto('/');await page.getByRole('navigation').getByRole('button',{name:'Garden'}).click();const slider=page.getByLabel('Temporary growth preview');await slider.fill('8');await expect(page.locator('.garden-artwork [data-graft="Kiwi"]')).toHaveAttribute('data-phase','0');await slider.fill('14');await expect(page.locator('.garden-artwork [data-graft="Kiwi"]')).toHaveAttribute('data-phase','6');await slider.fill('49');await expect(page.locator('.garden-artwork [data-graft]')).toHaveCount(6);await expect(page.locator('.backdrop .sacred-scene')).toHaveCount(0);});
 
 test('mature garden stays static with only lightweight optional motion',async({page})=>{
  await page.goto('/');await page.getByRole('navigation').getByRole('button',{name:'Garden'}).click();
@@ -173,3 +173,5 @@ test('mature garden stays static with only lightweight optional motion',async({p
  await page.getByLabel('Garden animations').uncheck();await page.getByRole('navigation').getByRole('button',{name:'Garden'}).click();
  await expect(page.locator('.garden-light-motion')).toHaveCount(0);
 });
+
+test('garden themes change the landscape without adding another tree or SVG filters',async({page})=>{await page.goto('/');await page.getByRole('button',{name:'Settings'}).click();await page.getByLabel('Garden theme').selectOption('Evening Stillness');await page.getByRole('navigation').getByRole('button',{name:'Garden'}).click();await expect(page.locator('.backdrop [data-scenery="Evening Stillness"]')).toHaveCount(1);await expect(page.locator('.backdrop .sacred-scene')).toHaveCount(0);await expect(page.locator('.backdrop svg filter')).toHaveCount(0);await page.getByLabel('Time of day preview').fill('3');await expect(page.locator('.backdrop [data-scenery="Evening Stillness"]')).toHaveCount(1);});
