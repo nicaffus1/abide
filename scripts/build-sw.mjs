@@ -1,6 +1,6 @@
 import {readdir,readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-const files=['./','manifest.webmanifest','icon.svg',...(await readdir('dist/assets')).map(x=>'assets/'+x)];
+const files=['./','manifest.webmanifest','icon.svg','abide-app-180.png','abide-app-192.png','abide-app-512.png',...(await readdir('dist/assets')).map(x=>'assets/'+x)];
 const hash=createHash('sha256').update('canonical-navigation-v2');
 for(const f of files)hash.update(await readFile('dist/'+(f==='./'?'index.html':f)));
 const name='abide-rooted-'+hash.digest('hex').slice(0,16);
